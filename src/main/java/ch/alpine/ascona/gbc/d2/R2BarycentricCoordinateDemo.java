@@ -90,7 +90,7 @@ final class R2BarycentricCoordinateDemo extends AbstractScatteredSetWeightingDem
       new PathRender(ColorStroke.CONVEX_HULL, hull, true).render(geometricLayer, graphics);
       Sedarim sedarim = weightingsParam.operator(manifoldDisplay.manifold(), domain);
       CoordinateBoundingBox cbb = CoordinateBounds.of(hull);
-      Tensor weights = Meshgrid.of(cbb, scatteredSetParam.refine).image(sedarim::sunder);
+      Tensor weights = Meshgrid.of(cbb, scatteredSetParam.refine).image(true, sedarim::sunder);
       Tensor fallback = manifoldDisplay.indetPoint();
       AveragedMovingDomain2D averagedMovingDomain2D = new AveragedMovingDomain2D(weights, homogeneousSpace.biinvariantMean(), fallback);
       Tensor[][] array = averagedMovingDomain2D.forward(controlPoints);

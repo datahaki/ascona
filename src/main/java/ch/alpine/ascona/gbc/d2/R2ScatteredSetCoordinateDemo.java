@@ -101,7 +101,7 @@ final class R2ScatteredSetCoordinateDemo extends AbstractScatteredSetWeightingDe
       // ---
       // TODO inv pow var configurable!?
       Sedarim sedarim = Biinvariants.METRIC.ofSafe(RGroup.INSTANCE).coordinate(InversePowerVariogram.of(2), domain);
-      Tensor weights = Meshgrid.of(cbb, scatteredSetParam.refine).image(sedarim::sunder);
+      Tensor weights = Meshgrid.of(cbb, scatteredSetParam.refine).image(true, sedarim::sunder);
       Tensor fallback = manifoldDisplay.indetPoint();
       AveragedMovingDomain2D averagedMovingDomain2D = new AveragedMovingDomain2D(weights, homogeneousSpace.biinvariantMean(), fallback);
       Tensor[][] array = averagedMovingDomain2D.forward(controlPoints);

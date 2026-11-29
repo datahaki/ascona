@@ -131,7 +131,7 @@ class ImageDeformDemo extends EuclideanPlaneDemo {
       ScalarUnaryOperator vf = VariogramFunctions.INVERSE_POWER.of(RealScalar.TWO);
       // ---
       Sedarim sedarim = LogWeightings.COORDINATE.sedarim(biinvariant, vf, reference);
-      Tensor weights = meshgrid.image(sedarim::sunder);
+      Tensor weights = meshgrid.image(true, sedarim::sunder);
       BiinvariantMean biinvariantMean = homogeneousSpace.biinvariantMean();
       AveragedMovingDomain2D averagedMovingDomain2D = new AveragedMovingDomain2D(weights, biinvariantMean, ZEROS);
       Tensor lift = averagedMovingDomain2D.forward(points, safeWrap(interpolation::get));

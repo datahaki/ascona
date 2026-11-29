@@ -86,7 +86,7 @@ class SPatchDemo extends ControlPointsDemo {
     setControlPointsSe2(Tensor.of(embed.stream() //
         .map(xy -> xy.multiply(RealScalar.of(3))).map(PadRight.zeros(3))));
     Clip clip = Clips.absolute(1);
-    Tensor domain = Meshgrid.of(Box2D.xy(clip), param0.res).image(sPatch::sunder);
+    Tensor domain = Meshgrid.of(Box2D.xy(clip), param0.res).image(true, sPatch::sunder);
     BiinvariantMean biinvariantMean = manifoldDisplay().homogeneousSpace().biinvariantMean();
     movingDomain2D = new AveragedMovingDomain2D(domain, biinvariantMean, manifoldDisplay().indetPoint());
   }

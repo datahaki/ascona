@@ -89,19 +89,19 @@ abstract class AbstractDeformationDemo extends ControlPointsDemo {
     switch (getSelectedMD()) {
     case R2: {
       CoordinateBoundingBox cbb = manifoldDisplay().d2Raster_coordinateBoundingBox();
-      return Meshgrid.of(cbb, res).image(sedarim::sunder);
+      return Meshgrid.of(cbb, res).image(true, sedarim::sunder);
     }
     case S2: {
       CoordinateBoundingBox cbb = manifoldDisplay().d2Raster_coordinateBoundingBox();
       TensorUnaryOperator tuo = xy -> Vector2Norm.NORMALIZE.apply(Append.of(xy, s2z));
-      return Meshgrid.of(cbb, res).image(tuo.andThen(sedarim::sunder));
+      return Meshgrid.of(cbb, res).image(true, tuo.andThen(sedarim::sunder));
     }
     case H2:
-      return Meshgrid.of(Box2D.xy(Clips.absolute(1.0)), res).image(sedarim::sunder);
+      return Meshgrid.of(Box2D.xy(Clips.absolute(1.0)), res).image(true, sedarim::sunder);
     case Se2C:
     case Se2: {
       CoordinateBoundingBox cbb = Box2D.xy(Clips.absolute(2.0));
-      return Meshgrid.of(cbb, res).image(AffineAppend.M1.andThen(sedarim::sunder));
+      return Meshgrid.of(cbb, res).image(true, AffineAppend.M1.andThen(sedarim::sunder));
     }
     default:
       throw new IllegalArgumentException();

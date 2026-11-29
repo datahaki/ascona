@@ -144,7 +144,7 @@ class LinearFractionalTransformDemo extends EuclideanPlaneDemo {
       // ---
       Tensor movingOrigin = reference;
       Sedarim sedarim = logWeightings.sedarim(biinvariant, vf, movingOrigin);
-      Tensor weights = meshgrid.image(sedarim::sunder);
+      Tensor weights = meshgrid.image(true, sedarim::sunder);
       BiinvariantMean biinvariantMean = homogeneousSpace.biinvariantMean();
       AveragedMovingDomain2D averagedMovingDomain2D = new AveragedMovingDomain2D(weights, biinvariantMean, ZEROS);
       TensorUnaryOperator tuo = interpolation::get;
@@ -167,7 +167,7 @@ class LinearFractionalTransformDemo extends EuclideanPlaneDemo {
   }
 
   private static Tensor imageOrTransparent(Meshgrid meshgrid, TensorUnaryOperator tuo) {
-    return meshgrid.image(safeWrap(tuo));
+    return meshgrid.image(true, safeWrap(tuo));
   }
 
   static void main() {
