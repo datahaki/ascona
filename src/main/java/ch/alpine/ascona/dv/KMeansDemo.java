@@ -15,8 +15,8 @@ import ch.alpine.ascony.ren.ColorPairs;
 import ch.alpine.ascony.win.ControlPointType;
 import ch.alpine.ascony.win.ControlPointsDemo;
 import ch.alpine.bridge.gfx.GeometricLayer;
+import ch.alpine.bridge.ref.Fuse;
 import ch.alpine.bridge.ref.ann.FieldClip;
-import ch.alpine.bridge.ref.ann.FieldFuse;
 import ch.alpine.bridge.ref.ann.FieldSelectionArray;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.sophis.dv.Biinvariant;
@@ -60,8 +60,7 @@ class KMeansDemo extends ControlPointsDemo {
   @ReflectionMarker
   static class Param1 {
     public final BiinvariantsParam biinvariantsParam = BiinvariantsParam.fast();
-    @FieldFuse
-    public transient Boolean recomp = false;
+    public transient Fuse recomp = Fuse.init();
   }
 
   @ReflectionMarker

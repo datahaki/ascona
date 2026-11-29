@@ -29,7 +29,7 @@ import ch.alpine.bridge.geo.TileServers;
 import ch.alpine.bridge.io.ResourceLocator;
 import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.pro.ShowWindow;
-import ch.alpine.bridge.ref.ann.FieldFuse;
+import ch.alpine.bridge.ref.Fuse;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.ref.util.ObjectProperties;
 import ch.alpine.tensor.Tensor;
@@ -46,8 +46,7 @@ class MapBoundaries implements ManipulateProvider {
   public final BoundariesParam boundariesParam = new BoundariesParam();
   public Boolean download = true;
   public Integer depth = 6;
-  @FieldFuse
-  public transient Boolean load = false;
+  public transient Fuse load = Fuse.init();
   // ---
   private final GeoComponent geoComponent = new GeoComponent() {
     @Override
@@ -65,7 +64,7 @@ class MapBoundaries implements ManipulateProvider {
           show.showRender(graphics, showableConfig);
         }
       }
-      if (load) {
+      if (load.getAndClear()) {
         new Thread(() -> {
           Tensor all = GeoBoundaries.INSTANCE.cache_apply(boundariesParam.country);
           if (Objects.nonNull(all)) {
@@ -79,7 +78,6 @@ class MapBoundaries implements ManipulateProvider {
               regionTiles.stream().forEach(geoComponent.tileServer.cache()::getTile);
           }
         }).start();
-        load = false;
       }
     };
   };

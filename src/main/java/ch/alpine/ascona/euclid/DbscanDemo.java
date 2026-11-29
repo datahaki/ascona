@@ -115,8 +115,7 @@ class DbscanDemo implements ManipulateProvider, RenderInterface {
 
   @Override
   public Container getContainer() {
-    if (shuffleFuse.shuffle) {
-      shuffleFuse.shuffle = false;
+    if (shuffleFuse.shuffle.getAndClear()) {
       pointsAll = shuffle();
     }
     return geometricComponent;

@@ -22,7 +22,7 @@ import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.plt.ListLinePlot;
 import ch.alpine.bridge.fig.plt.MatrixPlot;
 import ch.alpine.bridge.gfx.GeometricLayer;
-import ch.alpine.bridge.ref.ann.FieldFuse;
+import ch.alpine.bridge.ref.Fuse;
 import ch.alpine.bridge.ref.ann.FieldSelectionArray;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.sophis.fit.IntUndirectedEdge;
@@ -52,8 +52,7 @@ class Tsp2OptHeuristicDemo extends ManifoldDisplayDemo {
   static class Param2 {
     @FieldSelectionArray({ "10", "20", "40" })
     public Integer factor = 10;
-    @FieldFuse
-    public transient Boolean active = false;
+    public transient Fuse active = Fuse.init();
   }
 
   private final Param0 param0;
@@ -101,14 +100,15 @@ class Tsp2OptHeuristicDemo extends ManifoldDisplayDemo {
 
   @Override // from RenderInterface
   public void render(GeometricLayer geometricLayer, Graphics2D graphics) {
-    if (param2.active) {
+    if (param2.active.getAndClear()) {
       boolean improved = false;
       int m = control.length() * param2.factor;
       for (int i = 0; i < m; ++i) {
         improved |= tsp2OptHeuristic.next();
         ++total;
       }
-      param2.active = improved;
+      if (improved)
+        param2.active.trigger();
       points.append(Tensors.of(RealScalar.of(points.length()), tsp2OptHeuristic.cost()));
     }
     ManifoldDisplay manifoldDisplay = manifoldDisplay();

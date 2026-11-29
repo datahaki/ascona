@@ -37,8 +37,8 @@ import ch.alpine.bridge.gfx.PvmBuilder;
 import ch.alpine.bridge.gfx.TextContour;
 import ch.alpine.bridge.io.ResourceLocator;
 import ch.alpine.bridge.pro.ManipulateProvider;
+import ch.alpine.bridge.ref.Fuse;
 import ch.alpine.bridge.ref.ann.FieldClip;
-import ch.alpine.bridge.ref.ann.FieldFuse;
 import ch.alpine.bridge.ref.ann.FieldSelectionArray;
 import ch.alpine.bridge.ref.ann.FieldSlider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
@@ -69,8 +69,7 @@ class MapViewer implements ManipulateProvider {
   public String pathName = "glbe";
   public Boolean pathAdd = false;
   private final List<RouteRecord> segments = StaticHelper.segments();
-  @FieldFuse
-  public transient Boolean pathClear = false;
+  public transient Fuse pathClear = Fuse.init();
   private GeoPath geoPath = new GeoPath();
   // ---
   final GeoComponent geoComponent = new GeoComponent() {
@@ -251,7 +250,7 @@ class MapViewer implements ManipulateProvider {
   public Container getContainer() {
     geoComponent.tileServer = tileServers;
     // geoComponent.getCache().debug_print = debug_print;
-    if (pathClear) {
+    if (pathClear.getAndClear()) {
       if (Tensors.nonEmpty(geoPath.pathSeq))
         geoPath.pathSeq = Drop.tail(geoPath.pathSeq, 1);
     }

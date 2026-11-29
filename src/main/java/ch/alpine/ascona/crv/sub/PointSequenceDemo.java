@@ -12,7 +12,7 @@ import ch.alpine.ascony.dis.ManifoldDisplay;
 import ch.alpine.ascony.dis.ManifoldDisplays;
 import ch.alpine.ascony.win.ControlPointType;
 import ch.alpine.ascony.win.ControlPointsDemo;
-import ch.alpine.bridge.ref.ann.FieldFuse;
+import ch.alpine.bridge.ref.Fuse;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.io.MathematicaFormat;
@@ -21,8 +21,7 @@ abstract class PointSequenceDemo extends ControlPointsDemo {
   // TODO Sanity Check triggers save button ... not good! -> solution !?
   @ReflectionMarker
   static class SaveParam {
-    @FieldFuse
-    public transient Boolean save = false;
+    public transient Fuse save = Fuse.init();
   }
 
   protected PointSequenceDemo(Object... objects) {

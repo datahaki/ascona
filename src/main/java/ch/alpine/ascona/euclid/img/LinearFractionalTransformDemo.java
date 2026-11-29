@@ -25,7 +25,7 @@ import ch.alpine.bridge.fig.plt.ImagePlot;
 import ch.alpine.bridge.gfx.GeometricLayer;
 import ch.alpine.bridge.gfx.PvmBuilder;
 import ch.alpine.bridge.math.Meshgrid;
-import ch.alpine.bridge.ref.ann.FieldFuse;
+import ch.alpine.bridge.ref.Fuse;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.sophis.api.Genesis;
 import ch.alpine.sophis.dv.Biinvariant;
@@ -59,8 +59,7 @@ class LinearFractionalTransformDemo extends EuclideanPlaneDemo {
     public ImageResize imgRes = ImageResize.DEGREE_0;
     public Integer resw = 40;
     public Integer resh = 30;
-    @FieldFuse
-    public transient Boolean fuse = false;
+    public transient Fuse fuse = Fuse.init();
   }
 
   private final BufferedImage bufferedImage = ResourceData.bufferedImage("ch/alpine/ascona/image/album_it.jpg");
@@ -95,8 +94,7 @@ class LinearFractionalTransformDemo extends EuclideanPlaneDemo {
 
   @Override
   public void render(GeometricLayer geometricLayer, Graphics2D graphics) {
-    if (param.fuse) {
-      param.fuse = false;
+    if (param.fuse.getAndClear()) {
       IO.println(getGeodesicControlPoints());
     }
     ManifoldDisplay manifoldDisplay = manifoldDisplay();

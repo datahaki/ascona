@@ -20,7 +20,7 @@ import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.plt.DensityPlot;
 import ch.alpine.bridge.gfx.GeometricLayer;
-import ch.alpine.bridge.ref.ann.FieldFuse;
+import ch.alpine.bridge.ref.Fuse;
 import ch.alpine.bridge.ref.ann.FieldSelectionArray;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.sophis.dv.Sedarim;
@@ -74,8 +74,7 @@ class MaAveragingDemo extends ControlPointsDemo {
 
   @ReflectionMarker
   static class Param3 {
-    @FieldFuse
-    public transient Boolean export = false;
+    public transient Fuse export = Fuse.init();
   }
 
   private final Param0 param0;
@@ -158,14 +157,13 @@ class MaAveragingDemo extends ControlPointsDemo {
       Showable showable = show.add(DensityPlot.of(tensor, cbb, param2.cdg));
       show.render(graphics, geometricLayer.toRectangle(showable.fullPlotRange().orElseThrow()).orElseThrow());
     }
-    if (param3.export) {
+    if (param3.export.getAndClear()) {
       try {
         MathematicaFormat.Put.of(HomeDirectory.Ephemeral.resolve("interp2d.tensor"), tensor);
         IO.println("saved");
       } catch (IOException e) {
         e.printStackTrace();
       }
-      param3.export = false;
     }
     // ---
     graphics.setFont(new Font(Font.DIALOG, Font.PLAIN, 12));

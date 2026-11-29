@@ -8,7 +8,7 @@ import ch.alpine.ascony.dis.ManifoldDisplays;
 import ch.alpine.ascony.msh.AveragedMovingDomain2D;
 import ch.alpine.ascony.msh.MovingDomain2D;
 import ch.alpine.ascony.msh.RnFittedMovingDomain2D;
-import ch.alpine.bridge.ref.ann.FieldFuse;
+import ch.alpine.bridge.ref.Fuse;
 import ch.alpine.bridge.ref.ann.FieldSelectionArray;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.sophis.dv.Biinvariants;
@@ -24,8 +24,7 @@ class R2MlsDemo extends AbstractDeformationDemo {
     @FieldSelectionArray({ "20", "30", "50" })
     public Integer refine = 20;
     public Boolean r2Mls = false;
-    @FieldFuse
-    public transient Boolean snap = true; // true intentional
+    public transient Fuse snap = new Fuse(true); // true intentional
   }
 
   private final Param1 param1;
@@ -52,13 +51,12 @@ class R2MlsDemo extends AbstractDeformationDemo {
   @Override
   protected final void shuffleSnap() {
     setGeodesicControlPoints(shufflePoints(param0().length));
-    param1.snap = true;
+    param1.snap.trigger();
     recompute();
   }
 
   private final void recompute() {
-    if (param1.snap) {
-      param1.snap = false;
+    if (param1.snap.getAndClear()) {
       movingOrigin = getGeodesicControlPoints();
     }
     movingDomain2D = updateMovingDomain2D(param1.refine);

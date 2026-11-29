@@ -7,15 +7,14 @@ import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.ShowGridComponent;
 import ch.alpine.bridge.fig.plt.ListPlot;
 import ch.alpine.bridge.pro.ManipulateProvider;
-import ch.alpine.bridge.ref.ann.FieldFuse;
+import ch.alpine.bridge.ref.Fuse;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 
 @ReflectionMarker
 class MpmDemo implements ManipulateProvider {
-  @FieldFuse
-  public transient Boolean fuse = true;
+  public transient Fuse fuse = new Fuse(true);
   final MPM2D mpm2d = new MPM2D();
 
   @Override

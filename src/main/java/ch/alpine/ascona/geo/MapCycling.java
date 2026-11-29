@@ -26,7 +26,7 @@ import ch.alpine.bridge.geo.TilePixel;
 import ch.alpine.bridge.geo.TileServers;
 import ch.alpine.bridge.io.ResourceLocator;
 import ch.alpine.bridge.pro.ManipulateProvider;
-import ch.alpine.bridge.ref.ann.FieldFuse;
+import ch.alpine.bridge.ref.Fuse;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.ref.util.ObjectProperties;
 import ch.alpine.tensor.Tensors;
@@ -38,8 +38,7 @@ class MapCycling implements ManipulateProvider {
   public Color marker = Color.MAGENTA;
   public Color insert = Color.BLUE;
   public final RouteParam routeParam = new RouteParam();
-  @FieldFuse
-  public transient Boolean append = false;
+  public transient Fuse append = Fuse.init();
   // ---
   final GeoComponent geoComponent = new GeoComponent() {
     @Override
@@ -104,8 +103,7 @@ class MapCycling implements ManipulateProvider {
   @Override
   public Container getContainer() {
     geoComponent.tileServer = tileServers;
-    if (append) {
-      append = false;
+    if (append.getAndClear()) {
       String line = routeParam.line(geoPath.pathSeq);
       IO.println(line);
       Path user_dir = Path.of(System.getProperty("user.dir"));

@@ -23,9 +23,10 @@ import ch.alpine.bridge.geo.GeoComponent;
 import ch.alpine.bridge.geo.TilePixel;
 import ch.alpine.bridge.geo.TileServers;
 import ch.alpine.bridge.io.ResourceLocator;
+import ch.alpine.bridge.io.TensorToJavaArray;
 import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.pro.ShowWindow;
-import ch.alpine.bridge.ref.ann.FieldFuse;
+import ch.alpine.bridge.ref.Fuse;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.ref.util.ObjectProperties;
 import ch.alpine.tensor.Tensor;
@@ -40,14 +41,12 @@ import ch.alpine.tensor.sca.Round;
 @ReflectionMarker
 class MapRegion implements ManipulateProvider {
   public final TileServers tileServers = TileServers.OpenStreetMap;
-  @FieldFuse
-  public transient Boolean pathClear = false;
+  public transient Fuse pathClear = Fuse.init();
   public Integer depth = 13;
   public Boolean download = false;
-  @FieldFuse
-  public transient Boolean load = false;
-  @FieldFuse
-  public transient Boolean print = false;
+  public transient Fuse load = Fuse.init();
+  public String name = "name";
+  public transient Fuse print = Fuse.init();
   // ---
   private final GeoComponent geoComponent = new GeoComponent() {
     @Override
@@ -98,11 +97,10 @@ class MapRegion implements ManipulateProvider {
   @Override
   public Container getContainer() {
     geoComponent.tileServer = tileServers;
-    if (pathClear) {
+    if (pathClear.getAndClear()) {
       geoPath.pathSeq = Tensors.empty();
-      pathClear = false;
     }
-    if (load) {
+    if (load.getAndClear()) {
       new Thread(() -> {
         Tensor all = Tensors.of(geoPath.pathSeq);
         RegionTiles regionTiles = new RegionTiles(all, depth);
@@ -114,11 +112,10 @@ class MapRegion implements ManipulateProvider {
         if (download)
           regionTiles.stream().forEach(geoComponent.tileServer.cache()::getTile);
       }).start();
-      load = false;
     }
-    if (print) {
-      IO.println(geoPath.pathSeq.maps(Round._6));
-      print = false;
+    if (print.getAndClear()) {
+      TensorToJavaArray.matrix(name.toUpperCase(), geoPath.pathSeq.maps(Round._7)) //
+          .forEach(IO::println);
     }
     return geoComponent;
   }

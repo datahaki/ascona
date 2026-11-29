@@ -8,7 +8,7 @@ import ch.alpine.ascony.api.LogWeightings;
 import ch.alpine.ascony.dis.ManifoldDisplays;
 import ch.alpine.ascony.msh.AveragedMovingDomain2D;
 import ch.alpine.ascony.msh.MovingDomain2D;
-import ch.alpine.bridge.ref.ann.FieldFuse;
+import ch.alpine.bridge.ref.Fuse;
 import ch.alpine.bridge.ref.ann.FieldSelectionArray;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.sophis.dv.Biinvariant;
@@ -31,8 +31,7 @@ class DeformationDemo extends AbstractDeformationDemo {
     @FieldSelectionArray({ "20", "30", "50" })
     public Integer refine = 20;
     public Scalar s2z = RealScalar.of(1);
-    @FieldFuse
-    public transient Boolean snap = true; // true intentional
+    public transient Fuse snap = new Fuse(true); // true intentional
 
     public ScalarUnaryOperator variogram() {
       return vf.of(beta);
@@ -64,13 +63,12 @@ class DeformationDemo extends AbstractDeformationDemo {
   @Override
   protected final void shuffleSnap() {
     setGeodesicControlPoints(shufflePoints(param0().length));
-    param1.snap = true;
+    param1.snap.trigger();
     recompute();
   }
 
   private void recompute() {
-    if (param1.snap) {
-      param1.snap = false;
+    if (param1.snap.getAndClear()) {
       movingOrigin = getGeodesicControlPoints();
     }
     movingDomain2D = updateMovingDomain2D(param1.refine);
