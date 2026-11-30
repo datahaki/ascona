@@ -12,8 +12,8 @@ import ch.alpine.ascony.dis.ManifoldDisplay;
 import ch.alpine.ascony.dis.ManifoldDisplays;
 import ch.alpine.ascony.win.ControlPointType;
 import ch.alpine.ascony.win.ControlPointsDemo;
-import ch.alpine.bridge.ref.Fuse;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
+import ch.alpine.bridge.util.Fuse;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.io.MathematicaFormat;
 

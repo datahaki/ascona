@@ -2,6 +2,7 @@
 package ch.alpine.ascona.gbc;
 
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
+import ch.alpine.bridge.util.Fuse;
 import ch.alpine.sophis.api.Genesis;
 import ch.alpine.sophis.dv.MetricBiinvariant;
 import ch.alpine.sophis.gbc.amp.Amplifiers;
@@ -15,6 +16,7 @@ import ch.alpine.tensor.api.TensorUnaryOperator;
 
 @ReflectionMarker
 public final class GenesisDequeParam {
+  public transient Fuse fuse = Fuse.init();
   public Boolean lagrange = false;
   public Amplifiers amplifiers = Amplifiers.EXP;
   public Scalar beta = RealScalar.of(3);

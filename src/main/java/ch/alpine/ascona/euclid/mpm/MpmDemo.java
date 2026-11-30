@@ -7,8 +7,8 @@ import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.ShowGridComponent;
 import ch.alpine.bridge.fig.plt.ListPlot;
 import ch.alpine.bridge.pro.ManipulateProvider;
-import ch.alpine.bridge.ref.Fuse;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
+import ch.alpine.bridge.util.Fuse;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 
