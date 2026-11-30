@@ -4,6 +4,7 @@ package ch.alpine.ascona.geo;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Container;
+import java.awt.Font;
 import java.awt.Graphics2D;
 import java.awt.event.MouseEvent;
 import java.io.IOException;
@@ -11,16 +12,23 @@ import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
+import java.time.Month;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
+
+import javax.swing.JOptionPane;
 
 import ch.alpine.bridge.awt.LazyMouse;
 import ch.alpine.bridge.awt.LazyMouseListener;
 import ch.alpine.bridge.awt.RenderQuality;
 import ch.alpine.bridge.fig.Show;
+import ch.alpine.bridge.fig.ShowOption;
 import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.ShowableConfig;
 import ch.alpine.bridge.fig.plt.ListLinePlot;
 import ch.alpine.bridge.fig.plt.ListPlot;
+import ch.alpine.bridge.fig.plt.StringPlot;
+import ch.alpine.bridge.fig.plt.StringPlot.StringItem;
 import ch.alpine.bridge.geo.GeoComponent;
 import ch.alpine.bridge.geo.TilePixel;
 import ch.alpine.bridge.geo.TileServers;
@@ -29,12 +37,18 @@ import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.ref.util.ObjectProperties;
 import ch.alpine.bridge.util.Fuse;
+import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Drop;
+import ch.alpine.tensor.qty.DateTime;
+import ch.alpine.tensor.red.Mean;
+import ch.alpine.tensor.sca.Clip;
+import ch.alpine.tensor.sca.Clips;
 
 @ReflectionMarker
 class MapCycling implements ManipulateProvider {
   public final TileServers tileServers = TileServers.OpenStreetMap;
+  public Font font = new Font(Font.DIALOG, Font.BOLD, 12);
   public Color marker = Color.MAGENTA;
   public Color insert = Color.BLUE;
   public final RouteParam routeParam = new RouteParam();
@@ -47,10 +61,34 @@ class MapCycling implements ManipulateProvider {
       RenderQuality.smoothLine(graphics, false);
       {
         Show show = Show.plain();
-        for (RouteRecord seg : segments) {
-          Showable showable = show.add(ListLinePlot.of(seg.path()));
+        for (RouteRecord routeRecord : segments) {
+          Showable showable = show.add(ListLinePlot.of(routeRecord.path()));
           showable.setStroke(new BasicStroke(4));
           showable.setColor(marker);
+        }
+        TilePixel tilePixel = origin();
+        if (10 <= tilePixel.tile().z()) {
+          String[] LEGEND = { "2023", "2024", "2026" };
+          Scalar[] marks = { //
+              DateTime.of(2023, Month.JULY, 1, 0, 0), //
+              DateTime.of(2024, Month.JULY, 1, 0, 0), //
+              DateTime.of(2025, Month.JULY, 1, 0, 0), //
+              DateTime.of(2027, Month.JULY, 1, 0, 0), //
+          };
+          DateTimeFormatter dtf = DateTimeFormatter.ofPattern("uuuu MMM dd");
+          for (int i = 0; i < marks.length - 1; ++i) {
+            Clip clip = Clips.interval(marks[i], marks[i + 1]);
+            List<StringItem> list = segments.stream() //
+                .filter(seg -> clip.isInside(seg.localDate())) //
+                .map(seg -> StringItem.of( //
+                    Mean.of(seg.path()), //
+                    font, //
+                    seg.dateString(dtf) + " \u219d " + seg.updn())) //
+                .toList();
+            Showable showable = show.add(StringPlot.of(list));
+            showable.setLabel(LEGEND[i]);
+          }
+          show.showOptions.flags.set(ShowOption.LEGEND, true);
         }
         show.showRender(graphics, showableConfig);
       }
@@ -69,11 +107,11 @@ class MapCycling implements ManipulateProvider {
     };
   };
   private final List<RouteRecord> segments = StaticHelper.segments();
-  ResourceLocator resourceLocator = ResourceLocator.of(MapCycling.class);
-  Path properties = resourceLocator.properties(MapParam.class);
-  Path path = resourceLocator.resolve("francetours.properties");
-  MapParam mapParam = ObjectProperties.tryLoad(new MapParam(), properties);
-  GeoPath geoPath = new GeoPath();
+  private final ResourceLocator resourceLocator = ResourceLocator.of(MapCycling.class);
+  private final Path properties = resourceLocator.properties(MapParam.class);
+  private final Path path = resourceLocator.resolve("francetours.properties");
+  private final MapParam mapParam = ObjectProperties.tryLoad(new MapParam(), properties);
+  private final GeoPath geoPath = new GeoPath();
 
   public MapCycling() {
     geoComponent.setTilePixel(mapParam.prod());
@@ -104,18 +142,22 @@ class MapCycling implements ManipulateProvider {
   public Container getContainer() {
     geoComponent.tileServer = tileServers;
     if (append.getAndClear()) {
-      String line = routeParam.line(geoPath.pathSeq);
-      IO.println(line);
-      Path user_dir = Path.of(System.getProperty("user.dir"));
-      Path path = user_dir.resolve("src/main/resources/ch/alpine/ascona/geo/2024_routes.csv");
-      path.toAbsolutePath().normalize();
-      try {
-        Files.writeString(path, line + "\n", StandardOpenOption.CREATE, StandardOpenOption.APPEND);
-      } catch (IOException e) {
-        throw new UncheckedIOException(e);
+      if (1 < geoPath.pathSeq.length()) {
+        String line = routeParam.line(geoPath.pathSeq);
+        IO.println(line);
+        Path user_dir = Path.of(System.getProperty("user.dir"));
+        Path path = user_dir.resolve("src/main/resources/ch/alpine/ascona/geo/2024_routes.csv");
+        path.toAbsolutePath().normalize();
+        try {
+          Files.writeString(path, line + "\n", StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+        } catch (IOException e) {
+          throw new UncheckedIOException(e);
+        }
+        segments.add(routeParam.rec(geoPath.pathSeq));
+        geoPath.pathSeq = Tensors.empty();
+      } else {
+        JOptionPane.showMessageDialog(geoComponent, "path too short");
       }
-      segments.add(routeParam.rec(geoPath.pathSeq));
-      geoPath.pathSeq = Tensors.empty();
     }
     return geoComponent;
   }

@@ -10,12 +10,15 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.AdjacentReduce;
 import ch.alpine.tensor.api.TensorUnaryOperator;
-import ch.alpine.tensor.qty.Quantity;
 import ch.alpine.tensor.red.Total;
 
 @ReflectionMarker
 public class GeoPath {
   public Tensor pathSeq = Tensors.empty();
+
+  public boolean isEmpty() {
+    return Tensors.isEmpty(pathSeq);
+  }
 
   public Scalar distance() {
     TensorUnaryOperator tuo = GeoPosition::of;
@@ -24,6 +27,6 @@ public class GeoPath {
     AdjacentReduce adjacentReduce = new AdjacentReduce((p, q) -> snManifold.bilinearForm(p).norm(snManifold.tangentSpace(p).log(q)));
     Tensor parts = adjacentReduce.apply(tensor);
     // TODO magic const radius of Earth
-    return Total.ofVector(parts).multiply(Quantity.of(6_378_137, "m"));
+    return Total.ofVector(parts).multiply(GeoPosition.EARTH_RADIUS);
   }
 }

@@ -1,9 +1,7 @@
 // code by jph
 package ch.alpine.ascona.geo;
 
-import java.awt.Color;
 import java.awt.Container;
-import java.awt.Font;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
@@ -58,12 +56,11 @@ class GeoBoundariesDemo implements ManipulateProvider {
         showable.setColor(ColorDataLists._097.cyclic().getColor(count2 - 1));
       }
       {
-        Font font = new Font(Font.DIALOG, Font.PLAIN, 12);
         List<StringItem> text = new LinkedList<>();
         for (Entry<Tensor, Long> entry : map.entrySet()) {
           if (1 < entry.getValue()) {
             show.add(ListPlot.of(Tensors.of(entry.getKey())));
-            text.add(new StringItem(entry.getKey(), font, Color.BLACK, "" + entry.getValue()));
+            text.add(StringItem.of(entry.getKey(), "" + entry.getValue()));
           }
         }
         show.add(StringPlot.of(text));
