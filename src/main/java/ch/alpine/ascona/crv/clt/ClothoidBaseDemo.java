@@ -18,7 +18,7 @@ abstract class ClothoidBaseDemo extends ControlPointsDemo {
   }
 
   @Override
-  protected final ControlPointType controlPointType() {
+  public final ControlPointType controlPointType() {
     return ControlPointType.HEAD_TAIL;
   }
 }

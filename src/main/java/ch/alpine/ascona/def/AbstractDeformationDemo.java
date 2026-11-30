@@ -74,7 +74,7 @@ abstract class AbstractDeformationDemo extends ControlPointsDemo {
   }
 
   @Override
-  protected final ControlPointType controlPointType() {
+  public final ControlPointType controlPointType() {
     return ControlPointType.HEAD_TAIL;
   }
 

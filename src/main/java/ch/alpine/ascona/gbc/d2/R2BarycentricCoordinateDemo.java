@@ -72,7 +72,7 @@ final class R2BarycentricCoordinateDemo extends AbstractScatteredSetWeightingDem
   }
 
   @Override
-  protected ControlPointType controlPointType() {
+  public ControlPointType controlPointType() {
     return ControlPointType.CURVYCURV;
   }
 

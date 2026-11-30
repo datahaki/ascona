@@ -49,7 +49,7 @@ class BSplineFunctionDemo extends EuclideanPlaneDemo {
   }
 
   @Override
-  protected final ControlPointType controlPointType() {
+  public final ControlPointType controlPointType() {
     return ControlPointType.CURVYCURV;
   }
 

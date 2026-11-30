@@ -18,7 +18,6 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.io.MathematicaFormat;
 
 abstract class PointSequenceDemo extends ControlPointsDemo {
-  // TODO Sanity Check triggers save button ... not good! -> solution !?
   @ReflectionMarker
   static class SaveParam {
     public transient Fuse save = Fuse.init();
@@ -39,11 +38,12 @@ abstract class PointSequenceDemo extends ControlPointsDemo {
   }
 
   @Override
-  protected final ControlPointType controlPointType() {
+  public final ControlPointType controlPointType() {
     return ControlPointType.CURVYCURV;
   }
 
   private void save() {
+    // TODO bad style and unnecessary to save into resource directory!
     Path path = getResPath();
     if (Objects.nonNull(path))
       try {

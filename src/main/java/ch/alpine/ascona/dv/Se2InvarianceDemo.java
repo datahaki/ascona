@@ -44,7 +44,7 @@ class Se2InvarianceDemo extends ControlPointsDemo {
   }
 
   @Override
-  protected ControlPointType controlPointType() {
+  public ControlPointType controlPointType() {
     return ControlPointType.ADDREMOVE;
   }
 

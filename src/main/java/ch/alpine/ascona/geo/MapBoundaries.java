@@ -55,7 +55,8 @@ class MapBoundaries implements ManipulateProvider {
       {
         Tensor paths = GeoBoundaries.INSTANCE.cache_apply(boundariesParam.country);
         if (Objects.nonNull(paths)) {
-          Show show = Show.plain();
+          Show show = new Show();
+          show.showOptions.flags.clear();
           for (Tensor path : paths) {
             Showable showable = show.add(PolygonPlot.of(path));
             showable.setStroke(new BasicStroke(3));

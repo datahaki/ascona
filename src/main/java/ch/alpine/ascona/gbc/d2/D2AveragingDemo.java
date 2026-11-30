@@ -81,7 +81,7 @@ final class D2AveragingDemo extends ControlPointsDemo {
   }
 
   @Override
-  protected ControlPointType controlPointType() {
+  public ControlPointType controlPointType() {
     return ControlPointType.SCATTERED;
   }
 

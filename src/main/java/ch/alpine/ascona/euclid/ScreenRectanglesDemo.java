@@ -18,7 +18,7 @@ import ch.alpine.tensor.Tensor;
 
 class ScreenRectanglesDemo extends EuclideanPlaneDemo {
   @Override
-  protected ControlPointType controlPointType() {
+  public ControlPointType controlPointType() {
     return ControlPointType.CURVYCURV;
   }
 

@@ -81,7 +81,8 @@ class MapViewer implements ManipulateProvider {
       Dimension dimension = getSize();
       final Point center = AwtUtil.center(dimension);
       if (showCycles) {
-        Show show = Show.plain();
+        Show show = new Show();
+        show.showOptions.flags.clear();
         for (RouteRecord seg : segments) {
           Showable showable = show.add(ListLinePlot.of(seg.path()));
           showable.setStroke(new BasicStroke(4));
@@ -98,7 +99,8 @@ class MapViewer implements ManipulateProvider {
             list.append(Tensors.of(x, lat));
         }
         // IO.println(list);
-        Show show = Show.plain();
+        Show show = new Show();
+        show.showOptions.flags.clear();
         Showable showable = show.add(ListLinePlot.of(list));
         showable.setColor(new Color(0, 128, 128, 128));
         show.showRender(graphics, showableConfig);
@@ -147,7 +149,8 @@ class MapViewer implements ManipulateProvider {
         int n = geoPath.pathSeq.length() / 2;
         Tensor segDes = ArrayReshape.of(geoPath.pathSeq.stream().limit(n * 2), n, 2);
         {
-          Show show = Show.plain();
+          Show show = new Show();
+          show.showOptions.flags.clear();
           for (Tensor seg : segDes) {
             Showable showable = show.add(ListLinePlot.of(seg));
             showable.setStroke(new BasicStroke(3));

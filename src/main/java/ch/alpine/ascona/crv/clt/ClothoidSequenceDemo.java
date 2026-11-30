@@ -18,7 +18,7 @@ abstract class ClothoidSequenceDemo extends ControlPointsDemo {
   }
 
   @Override
-  protected final ControlPointType controlPointType() {
+  public final ControlPointType controlPointType() {
     return ControlPointType.CURVYCURV;
   }
 }

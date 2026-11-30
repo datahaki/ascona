@@ -50,7 +50,7 @@ class ExponentialDemo extends EuclideanPlaneDemo {
   }
 
   @Override
-  protected ControlPointType controlPointType() {
+  public ControlPointType controlPointType() {
     return ControlPointType.ADDREMOVE;
   }
 

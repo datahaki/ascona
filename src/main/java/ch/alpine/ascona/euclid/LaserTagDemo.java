@@ -44,7 +44,7 @@ class LaserTagDemo extends EuclideanPlaneDemo {
   }
 
   @Override
-  protected ControlPointType controlPointType() {
+  public ControlPointType controlPointType() {
     return ControlPointType.HEAD_TAIL;
   }
 

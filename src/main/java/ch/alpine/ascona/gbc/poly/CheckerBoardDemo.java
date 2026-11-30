@@ -87,7 +87,7 @@ class CheckerBoardDemo extends ControlPointsDemo { // FIXME SPIN
   }
 
   @Override
-  protected ControlPointType controlPointType() {
+  public ControlPointType controlPointType() {
     return ControlPointType.CURVYCURV;
   }
 

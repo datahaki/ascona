@@ -79,7 +79,7 @@ public abstract class AbstractScatteredSetWeightingDemo extends ControlPointsDem
   }
 
   @Override
-  protected ControlPointType controlPointType() {
+  public ControlPointType controlPointType() {
     return ControlPointType.HEAD_TAIL;
   }
 

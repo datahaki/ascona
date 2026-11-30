@@ -60,7 +60,7 @@ class GeodesicDemo extends ControlPointsDemo {
   }
 
   @Override
-  protected ControlPointType controlPointType() {
+  public ControlPointType controlPointType() {
     return ControlPointType.HEAD_TAIL;
   }
 

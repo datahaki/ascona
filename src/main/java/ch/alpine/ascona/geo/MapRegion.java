@@ -51,7 +51,8 @@ class MapRegion implements ManipulateProvider {
   private final GeoComponent geoComponent = new GeoComponent() {
     @Override
     public void renderMore(Graphics2D graphics, ShowableConfig showableConfig) {
-      Show show = Show.plain();
+      Show show = new Show();
+      show.showOptions.flags.clear();
       {
         Showable showable = show.add(PolygonPlot.of(geoPath.pathSeq, PlotOption.FILL));
         showable.setStroke(new BasicStroke(4f));

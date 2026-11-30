@@ -84,7 +84,7 @@ class BiinvariantMeanDemo extends ControlPointsDemo {
   }
 
   @Override
-  protected ControlPointType controlPointType() {
+  public ControlPointType controlPointType() {
     return ControlPointType.SCATTERED;
   }
 

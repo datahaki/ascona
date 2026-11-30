@@ -55,7 +55,7 @@ class Se2AnimationDemo extends ControlPointsDemo {
   }
 
   @Override
-  protected ControlPointType controlPointType() {
+  public ControlPointType controlPointType() {
     return ControlPointType.CURVYHIDE;
   }
 

@@ -40,6 +40,7 @@ import ch.alpine.bridge.util.Fuse;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Drop;
+import ch.alpine.tensor.col.ColorDataLists;
 import ch.alpine.tensor.qty.DateTime;
 import ch.alpine.tensor.red.Mean;
 import ch.alpine.tensor.sca.Clip;
@@ -49,35 +50,50 @@ import ch.alpine.tensor.sca.Clips;
 class MapCycling implements ManipulateProvider {
   public final TileServers tileServers = TileServers.OpenStreetMap;
   public Font font = new Font(Font.DIALOG, Font.BOLD, 12);
+  public ColorDataLists cdl = ColorDataLists._097;
   public Color marker = Color.MAGENTA;
   public Color insert = Color.BLUE;
+  public Integer width = 4;
   public final RouteParam routeParam = new RouteParam();
   public transient Fuse append = Fuse.init();
   // ---
+  private static final String[] LEGEND = { "2023", "2024", "2026" };
+  private static final Scalar[] MARKS = { //
+      DateTime.of(2023, Month.JULY, 1, 0, 0), //
+      DateTime.of(2024, Month.JULY, 1, 0, 0), //
+      DateTime.of(2025, Month.JULY, 1, 0, 0), //
+      DateTime.of(2027, Month.JULY, 1, 0, 0), //
+  };
   final GeoComponent geoComponent = new GeoComponent() {
     @Override
     public void renderMore(Graphics2D graphics, ShowableConfig showableConfig) {
       RenderQuality.setQuality(graphics);
       RenderQuality.smoothLine(graphics, false);
       {
-        Show show = Show.plain();
-        for (RouteRecord routeRecord : segments) {
-          Showable showable = show.add(ListLinePlot.of(routeRecord.path()));
-          showable.setStroke(new BasicStroke(4));
-          showable.setColor(marker);
-        }
-        TilePixel tilePixel = origin();
-        if (10 <= tilePixel.tile().z()) {
-          String[] LEGEND = { "2023", "2024", "2026" };
-          Scalar[] marks = { //
-              DateTime.of(2023, Month.JULY, 1, 0, 0), //
-              DateTime.of(2024, Month.JULY, 1, 0, 0), //
-              DateTime.of(2025, Month.JULY, 1, 0, 0), //
-              DateTime.of(2027, Month.JULY, 1, 0, 0), //
-          };
+        Show show = new Show(cdl.cyclic());
+        show.showOptions.flags.clear();
+        if (origin().tile().z() < 10) {
+          for (int i = 0; i < LEGEND.length; ++i) {
+            final int fi = i;
+            Clip clip = Clips.interval(MARKS[i], MARKS[i + 1]);
+            segments.stream() //
+                .filter(seg -> clip.isInside(seg.localDate())) //
+                .map(seg -> seg.path()) //
+                .forEach(path -> {
+                  Showable showable = show.add(ListLinePlot.of(path));
+                  showable.setStroke(new BasicStroke(width));
+                  showable.setColor(cdl.cyclic().getColor(fi));
+                });
+          }
+        } else {
+          for (RouteRecord routeRecord : segments) {
+            Showable showable = show.add(ListLinePlot.of(routeRecord.path()));
+            showable.setStroke(new BasicStroke(width));
+            showable.setColor(marker);
+          }
           DateTimeFormatter dtf = DateTimeFormatter.ofPattern("uuuu MMM dd");
-          for (int i = 0; i < marks.length - 1; ++i) {
-            Clip clip = Clips.interval(marks[i], marks[i + 1]);
+          for (int i = 0; i < LEGEND.length; ++i) {
+            Clip clip = Clips.interval(MARKS[i], MARKS[i + 1]);
             List<StringItem> list = segments.stream() //
                 .filter(seg -> clip.isInside(seg.localDate())) //
                 .map(seg -> StringItem.of( //
@@ -93,7 +109,8 @@ class MapCycling implements ManipulateProvider {
         show.showRender(graphics, showableConfig);
       }
       {
-        Show show = Show.plain();
+        Show show = new Show();
+        show.showOptions.flags.clear();
         {
           Showable showable = show.add(ListLinePlot.of(geoPath.pathSeq));
           showable.setStroke(new BasicStroke(4f));
