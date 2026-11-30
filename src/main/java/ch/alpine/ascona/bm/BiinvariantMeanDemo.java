@@ -8,6 +8,7 @@ import java.awt.FontMetrics;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.awt.Stroke;
+import java.awt.geom.Point2D;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -21,6 +22,7 @@ import ch.alpine.ascony.ren.ImageRender;
 import ch.alpine.ascony.ren.LeversRender;
 import ch.alpine.ascony.win.ControlPointType;
 import ch.alpine.ascony.win.ControlPointsDemo;
+import ch.alpine.bridge.awt.TextAlign;
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.plt.ListLinePlot;
 import ch.alpine.bridge.gfx.GeometricLayer;
@@ -174,18 +176,12 @@ class BiinvariantMeanDemo extends ControlPointsDemo {
       {
         Tensor origin = mean_approximation;
         Tensor shape = manifoldDisplay.shape();
-        FontMetrics fontMetrics = graphics.getFontMetrics();
-        int fheight = fontMetrics.getAscent();
         graphics.setColor(Color.BLACK);
         geometricLayer.pushMatrix(manifoldDisplay.matrixLift(origin));
         Rectangle rectangle = geometricLayer.toPath2D(shape, true).getBounds();
         int pix = rectangle.x;
-        int piy = rectangle.y + rectangle.height + (-rectangle.height + fheight) / 2;
-        {
-          String string = "apx";
-          pix -= fontMetrics.stringWidth(string);
-          graphics.drawString(string, pix, piy - fheight / 3);
-        }
+        int piy = rectangle.y + rectangle.height / 2;
+        TextAlign.WEST.draw(graphics, "apx", new Point2D.Double(pix, piy));
         geometricLayer.popMatrix();
         manifoldDisplay.showPoints(ColorPairs.APPROXIMATION, RealScalar.ONE, Tensors.of(origin)) //
             .render(geometricLayer, graphics);
