@@ -111,8 +111,9 @@ class BiinvariantMeanDemo extends ControlPointsDemo {
       Tensor shifted = sequence.get(0);
       if (homogeneousSpace instanceof Sphere)
         shifted = SnPhongMean.INSTANCE.estimate(sequence, weights);
-      Tensor points = Tensors.empty();
-      for (int iteration = 0; iteration < 100; ++iteration) {
+      int n = 100;
+      Tensor points = Tensors.reserve(n);
+      for (int iteration = 0; iteration < n; ++iteration) {
         MeanDefect meanDefect = MeanDefect.of(sequence, weights, homogeneousSpace.tangentSpace(shifted));
         shifted = meanDefect.shifted();
         Scalar err = FrobeniusNorm.of(meanDefect.tangent());

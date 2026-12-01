@@ -145,7 +145,7 @@ class MapCycling implements ManipulateProvider {
           break;
         case 3:
           if (0 < geoPath.pathSeq.length()) {
-            geoPath.pathSeq = Drop.tail(geoPath.pathSeq, 1);
+            geoPath.pathSeq = Drop.TAIL.of(geoPath.pathSeq, 1);
             geoComponent.repaint();
           }
           break;

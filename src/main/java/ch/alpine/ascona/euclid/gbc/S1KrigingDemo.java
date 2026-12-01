@@ -49,7 +49,7 @@ import ch.alpine.tensor.sca.N;
 // FIXME DEMO what does this demo do: there is no curve shown
 class S1KrigingDemo extends ControlPointsDemo {
   private static final double RANGE = 2;
-  private static final Tensor DOMAIN = Drop.tail(CirclePoints.of(161).maps(N.DOUBLE), 80);
+  private static final Tensor DOMAIN = Drop.TAIL.of(CirclePoints.of(161).maps(N.DOUBLE), 80);
   private static final CoordinateBoundingBox CBB = Box2D.xy(Clips.absolute(RANGE));
 
   @ReflectionMarker

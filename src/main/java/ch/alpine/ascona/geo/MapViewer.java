@@ -255,7 +255,7 @@ class MapViewer implements ManipulateProvider {
     // geoComponent.getCache().debug_print = debug_print;
     if (pathClear.getAndClear()) {
       if (Tensors.nonEmpty(geoPath.pathSeq))
-        geoPath.pathSeq = Drop.tail(geoPath.pathSeq, 1);
+        geoPath.pathSeq = Drop.TAIL.of(geoPath.pathSeq, 1);
     }
     return geoComponent;
   }

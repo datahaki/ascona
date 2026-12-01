@@ -40,7 +40,7 @@ public class CurveVisualSet {
 
   public void addCurvatureD(Show show) {
     Tensor der = Times.of(Differences.of(curvature), differencesNorm.maps(Scalar::reciprocal));
-    show.add(ListLinePlot.of(Drop.tail(arcLength1, 1), der));
+    show.add(ListLinePlot.of(Drop.TAIL.of(arcLength1, 1), der));
   }
 
   public void addArcTan(Show show, Tensor refined) {
