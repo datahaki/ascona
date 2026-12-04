@@ -9,7 +9,6 @@ import ch.alpine.bridge.fig.plt.ListPlot;
 import ch.alpine.bridge.fig.plt.ReImPlot;
 import ch.alpine.bridge.fig.plt.StringPlot;
 import ch.alpine.bridge.fig.plt.StringPlot.StringItem;
-import ch.alpine.bridge.pro.ShowProvider;
 import ch.alpine.sophus.clt.ClothoidContext;
 import ch.alpine.sophus.clt.ClothoidSolutions;
 import ch.alpine.sophus.clt.ClothoidTangentDefect;
@@ -20,12 +19,11 @@ import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Round;
 
-record ClothoidTangentDefectShow(Scalar s1, Scalar s2, Clip clip) implements ShowProvider {
+record ClothoidTangentDefectShow(Scalar s1, Scalar s2, Clip clip) {
   public static ClothoidTangentDefectShow of(ClothoidContext clothoidContext, Clip clip) {
     return new ClothoidTangentDefectShow(clothoidContext.s1(), clothoidContext.s2(), clip);
   }
 
-  @Override
   public Show getShow() {
     ClothoidTangentDefect clothoidTangentDefect = ClothoidTangentDefect.of(s1, s2);
     ClothoidSolutions clothoidSolutions = new ClothoidSolutions(clothoidTangentDefect, clip);
