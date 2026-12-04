@@ -10,6 +10,7 @@ import ch.alpine.ascona.dat.GokartPosVel;
 import ch.alpine.ascony.dat.Se2PosVelHz;
 import ch.alpine.ascony.dis.Se2Display;
 import ch.alpine.ascony.msh.Thinning;
+import ch.alpine.bridge.math.SI;
 import ch.alpine.sophis.math.Do;
 import ch.alpine.sophis.ref.d1h.HermiteSubdivision;
 import ch.alpine.sophis.ref.d1h.TensorIteration;
@@ -25,8 +26,6 @@ import ch.alpine.tensor.col.ColorDataGradients;
 import ch.alpine.tensor.img.Raster;
 import ch.alpine.tensor.io.Export;
 import ch.alpine.tensor.nrm.Vector2Norm;
-import ch.alpine.tensor.qty.Quantity;
-import ch.alpine.tensor.qty.QuantityMagnitude;
 
 abstract class ProxyHermiteShow {
   static final HomogeneousSpace HS_EXPONENTIAL = Se2CoveringGroup.INSTANCE;
@@ -45,13 +44,13 @@ abstract class ProxyHermiteShow {
    * @param levels 2 */
   protected ProxyHermiteShow(String name, int levels) {
     this.levels = levels;
-    Scalar rate = Quantity.of(50, "Hz");
+    Scalar rate = SI.PER_SECOND.equipWithUnit(50);
     int delta2 = 1;
     for (int level = 0; level < levels; ++level) {
       delta2 *= 2;
       rate = rate.multiply(Rational.HALF);
     }
-    delta = QuantityMagnitude.SI().in("s").apply(rate.reciprocal());
+    delta = SI.SECONDS.quantityMagnitude(rate.reciprocal());
     System.out.println("delta=" + delta);
     Se2PosVelHz posVelHz = GokartPosVel.INSTANCE.get(name, delta2 * 20 + 1);
     data = posVelHz.se2PosVel().getHermiteControlPoints(Se2Display.INSTANCE); // limit , delta2 * 20 + 1
