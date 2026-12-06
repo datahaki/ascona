@@ -24,8 +24,8 @@ import ch.alpine.sophis.ts.Transition;
 import ch.alpine.sophis.ts.TransitionSpace;
 import ch.alpine.sophus.api.Manifold;
 import ch.alpine.tensor.RealScalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.api.TensorUnaryOperator;
 import ch.alpine.tensor.opt.hun.BipartiteMatching;
 import ch.alpine.tensor.pdf.RandomSample;
@@ -74,7 +74,7 @@ class BipartiteMatchingDemo extends ControlPointsDemo {
     Tensor control = getGeodesicControlPoints();
     if (0 < control.length()) {
       Manifold manifold = manifoldDisplay.manifold();
-      Tensor matrix = Slash.of(control, param.biinvariantsParam.ofSafe(manifold).relative_distances(ground).sunder());
+      Tensor matrix = TensorMap.of(param.biinvariantsParam.ofSafe(manifold).relative_distances(ground).sunder(), control);
       BipartiteMatching bipartiteMatching = BipartiteMatching.of(matrix);
       int[] matching = bipartiteMatching.matching();
       graphics.setColor(Color.RED);
@@ -85,7 +85,7 @@ class BipartiteMatchingDemo extends ControlPointsDemo {
           Tensor tail = ground.get(matching[index]);
           Transition transition = transitionSpace.connect(head, tail);
           TensorUnaryOperator tuo = manifoldDisplay::point2xy;
-          Path2D path2d = geometricLayer.toPath2D(Slash.of(transition.linearized(RealScalar.of(0.1)), tuo));
+          Path2D path2d = geometricLayer.toPath2D(TensorMap.of(tuo, transition.linearized(RealScalar.of(0.1))));
           graphics.draw(path2d);
         }
       Dimension dimension = geometricComponent().getSize();

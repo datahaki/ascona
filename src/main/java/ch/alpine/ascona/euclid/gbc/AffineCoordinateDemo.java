@@ -16,8 +16,8 @@ import ch.alpine.sophis.gbc.d2.ThreePointCoordinate;
 import ch.alpine.sophis.gbc.d2.ThreePointScalings;
 import ch.alpine.sophus.lie.se2.Se2Matrix;
 import ch.alpine.tensor.RealScalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.PadRight;
@@ -28,7 +28,7 @@ import ch.alpine.tensor.nrm.Vector2Norm;
 
 class AffineCoordinateDemo extends EuclideanPlaneDemo {
   public AffineCoordinateDemo() {
-    Tensor sequence = Slash.of(CirclePoints.of(7).multiply(RealScalar.of(2)), PadRight.zeros(3));
+    Tensor sequence = TensorMap.of(PadRight.zeros(3), CirclePoints.of(7).multiply(RealScalar.of(2)));
     setControlPointsSe2(sequence);
   }
 
@@ -42,7 +42,7 @@ class AffineCoordinateDemo extends EuclideanPlaneDemo {
     ManifoldDisplay manifoldDisplay = manifoldDisplay();
     // ---
     Tensor sequence = getGeodesicControlPoints();
-    Tensor levers = Slash.of(sequence, Vector2Norm.NORMALIZE);
+    Tensor levers = TensorMap.of(Vector2Norm.NORMALIZE, sequence);
     {
       LeversRender leversRender = LeversRender.of( //
           manifoldDisplay, sequence, Array.zeros(2), geometricLayer, graphics);
@@ -73,7 +73,7 @@ class AffineCoordinateDemo extends EuclideanPlaneDemo {
         Genesis genesis = AffineCoordinate.INSTANCE;
         Tensor weights = genesis.origin(levers);
         leversRender.renderWeights(weights);
-        Tensor lhs = Slash.of(levers, AffineAppend.M1);
+        Tensor lhs = TensorMap.of(AffineAppend.M1, levers);
         Tensor rhs = weights;
         Tensor sol = LeastSquares.of(lhs, rhs);
         // System.out.println(sol.map(Chop._12));

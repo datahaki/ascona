@@ -21,9 +21,9 @@ import ch.alpine.sophis.win.KnotSpacing;
 import ch.alpine.sophus.api.TensorMetric;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Unprotect;
+import ch.alpine.tensor.TensorMap;
+import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Last;
 import ch.alpine.tensor.alg.Subdivide;
 import ch.alpine.tensor.itp.DeBoor;
@@ -66,9 +66,9 @@ class KnotsBSplineFunctionDemo extends AbstractCurveDemo {
         GeodesicBSplineFunction.of(manifoldDisplay.geodesicSpace(), abstractCurveParam.degree, knots, control);
     // ---
     Tensor refined = Subdivide.of(RealScalar.ZERO, upper, Math.max(1, control.length() * (1 << abstractCurveParam.refine))).maps(scalarTensorFunction);
-    manifoldDisplay.showPoints(ColorPairs.MARKER, RealScalar.of(1.2), Unprotect.byRef(scalarTensorFunction.apply(parameter))) //
+    manifoldDisplay.showPoints(ColorPairs.MARKER, RealScalar.of(1.2), Tensors.byRef(scalarTensorFunction.apply(parameter))) //
         .render(geometricLayer, graphics);
-    Tensor render = Slash.of(refined, manifoldDisplay::point2xy);
+    Tensor render = TensorMap.of(manifoldDisplay::point2xy, refined);
     if (manifoldDisplay.isXYeuclid())
       Curvature2DRender.of(render, false).render(geometricLayer, graphics);
     if (abstractCurveParam.refine < 5)

@@ -26,10 +26,9 @@ import ch.alpine.sophis.crv.dub.DubinsGenerator;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.alg.Subdivide;
 import ch.alpine.tensor.api.ScalarTensorFunction;
 import ch.alpine.tensor.itp.Interpolation;
@@ -58,7 +57,7 @@ class LagrangeInterpolationDemo extends ControlPointsDemo {
     super(param = new Param0(), param1 = new Param1());
     Tensor tensor = Tensors.fromString("{{1, 0, 0}, {1, 0, 2.1}}");
     setControlPointsSe2(DubinsGenerator.of(Tensors.vector(0, 0, 2.1), //
-        Slash.of(tensor, Times.operator(Tensors.vector(2, 1, 1)))));
+        TensorMap.of(Times.operator(Tensors.vector(2, 1, 1)), tensor)));
   }
 
   @Override
@@ -88,11 +87,11 @@ class LagrangeInterpolationDemo extends ControlPointsDemo {
       ManifoldDisplay manifoldDisplay = manifoldDisplay();
       Interpolation interpolation = LagrangeInterpolation.of(manifoldDisplay.geodesicSpace(), getGeodesicControlPoints());
       Tensor refined = Subdivide.of(0, sequence.length(), 1 << levels).maps(interpolation::at);
-      Tensor euclidXY = Slash.of(refined, manifoldDisplay.point2xy());
+      Tensor euclidXY = TensorMap.of(manifoldDisplay.point2xy(), refined);
       if (manifoldDisplay.isXYeuclid())
         Curvature2DRender.of(euclidXY, false).render(geometricLayer, graphics);
       new PathRender(ColorStroke.CURVE, euclidXY, false).render(geometricLayer, graphics);
-      manifoldDisplay.showPoints(ColorPairs.MARKER, RealScalar.of(1.2), Unprotect.byRef(interpolation.at(parameter))) //
+      manifoldDisplay.showPoints(ColorPairs.MARKER, RealScalar.of(1.2), Tensors.byRef(interpolation.at(parameter))) //
           .render(geometricLayer, graphics);
       if (levels < 5)
         manifoldDisplay.showPoints(ColorPairs.INTERMEDIATE, RealScalar.ONE, refined).render(geometricLayer, graphics);

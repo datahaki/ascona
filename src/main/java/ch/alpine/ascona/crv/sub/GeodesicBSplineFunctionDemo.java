@@ -14,8 +14,8 @@ import ch.alpine.sophis.crv.GeodesicBSplineFunction;
 import ch.alpine.sophis.crv.dub.DubinsGenerator;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Subdivide;
 import ch.alpine.tensor.api.ScalarTensorFunction;
@@ -26,7 +26,7 @@ class GeodesicBSplineFunctionDemo extends AbstractCurveDemo {
     Tensor dubins = Tensors.fromString(
         "{{1, 0, 0}, {1, 0, 0}, {2, 0, 2.5708}, {1, 0, 2.1}, {1.5, 0, 0}, {2.3, 0, -1.2}, {1.5, 0, 0}, {4, 0, 3.14159}, {2, 0, 3.14159}, {2, 0, 0}}");
     setControlPointsSe2(DubinsGenerator.of(Tensors.vector(0, 0, 2.1), //
-        Slash.of(dubins, Times.operator(Tensors.vector(2, 1, 1)))));
+        TensorMap.of(Times.operator(Tensors.vector(2, 1, 1)), dubins)));
   }
 
   @Override
@@ -54,7 +54,7 @@ class GeodesicBSplineFunctionDemo extends AbstractCurveDemo {
     }
     int max = upper * (1 << abstractCurveParam.refine);
     Tensor refined = Subdivide.of(0, upper, Math.max(1, max)).maps(scalarTensorFunction);
-    Tensor render = Slash.of(refined, manifoldDisplay.point2xy());
+    Tensor render = TensorMap.of(manifoldDisplay.point2xy(), refined);
     if (manifoldDisplay.isXYeuclid())
       Curvature2DRender.of(render, false).render(geometricLayer, graphics);
     if (abstractCurveParam.refine < 5)

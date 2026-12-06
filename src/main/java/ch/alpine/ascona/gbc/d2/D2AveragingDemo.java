@@ -33,7 +33,6 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.alg.Rescale;
 import ch.alpine.tensor.api.TensorScalarFunction;
@@ -133,7 +132,7 @@ final class D2AveragingDemo extends ControlPointsDemo {
     ManifoldDisplay manifoldDisplay = manifoldDisplay();
     Tensor sequence = getGeodesicControlPoints();
     Tensor values = getControlPointsSe2().get(Tensor.ALL, 2);
-    Showable showable = cache.apply(Unprotect.byRef(sequence, values));
+    Showable showable = cache.apply(Tensors.byRef(sequence, values));
     if (Objects.nonNull(showable)) {
       Show show = new Show();
       show.add(showable);

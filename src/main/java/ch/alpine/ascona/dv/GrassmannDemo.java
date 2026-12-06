@@ -18,8 +18,8 @@ import ch.alpine.bridge.ref.ann.FieldSelectionArray;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.sophis.dv.Biinvariants;
 import ch.alpine.tensor.RealScalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.col.ColorDataGradient;
 import ch.alpine.tensor.col.ColorDataGradients;
 import ch.alpine.tensor.pdf.RandomSample;
@@ -61,7 +61,7 @@ final class GrassmannDemo extends ControlPointsDemo {
   private void shuffle() {
     int n = param0.size;
     ManifoldDisplay manifoldDisplay = manifoldDisplay();
-    Tensor tensor = Slash.of(RandomSample.of(manifoldDisplay.randomSampleInterface(), n), manifoldDisplay::point2xya);
+    Tensor tensor = TensorMap.of(manifoldDisplay::point2xya, RandomSample.of(manifoldDisplay.randomSampleInterface(), n));
     setControlPointsSe2(tensor);
   }
 

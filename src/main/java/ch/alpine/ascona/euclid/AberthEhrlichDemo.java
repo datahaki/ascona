@@ -31,8 +31,8 @@ import ch.alpine.tensor.Complex;
 import ch.alpine.tensor.DoubleScalar;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.alg.Flatten;
@@ -94,14 +94,14 @@ class AberthEhrlichDemo extends EuclideanPlaneDemo {
 
   private void shuffle() {
     RandomSampleInterface randomSampleInterface = manifoldDisplay().randomSampleInterface();
-    complexZeros = Slash.of(RandomSample.of(randomSampleInterface, 100), V2S);
+    complexZeros = TensorMap.of(V2S, RandomSample.of(randomSampleInterface, 100));
   }
 
   @Override
   public void render(GeometricLayer geometricLayer, Graphics2D graphics) {
     ManifoldDisplay manifoldDisplay = manifoldDisplay();
     // Tensor seeds = V2S.slash(getGeodesicControlPoints());
-    Tensor seeds = Slash.of(getGeodesicControlPoints(), V2S);
+    Tensor seeds = TensorMap.of(V2S, getGeodesicControlPoints());
     final int length = seeds.length();
     final Tensor _zeros = complexZeros.extract(0, length).unmodifiable();
     if (2 < length) {
@@ -157,7 +157,7 @@ class AberthEhrlichDemo extends EuclideanPlaneDemo {
       // IO.println(Pretty.of(table.maps(Round._1)));
       for (int index = 0; index < dimension1; ++index) {
         TensorUnaryOperator tuo = manifoldDisplay::point2xya;
-        Tensor points = Slash.of(table.get(Tensor.ALL, index).maps(S2V), tuo);
+        Tensor points = TensorMap.of(tuo, table.get(Tensor.ALL, index).maps(S2V));
         new PathRender(ColorStroke.TRACE, points, false).render(geometricLayer, graphics);
       }
     }

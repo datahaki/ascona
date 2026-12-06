@@ -15,8 +15,8 @@ import ch.alpine.bridge.ref.ann.FieldSelectionArray;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.sophus.lie.LieGroup;
 import ch.alpine.sophus.lie.se2.Se2Matrix;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.api.TensorUnaryOperator;
 import ch.alpine.tensor.mat.gr.InfluenceMatrix;
@@ -57,7 +57,7 @@ class Se2InvarianceDemo extends ControlPointsDemo {
       {
         Tensor sequence = controlPointsAll.extract(1, controlPointsAll.length());
         Tensor origin = controlPointsAll.get(0);
-        Tensor matrix = Slash.of(sequence, lieGroup.tangentSpace(origin).log());
+        Tensor matrix = TensorMap.of(lieGroup.tangentSpace(origin).log(), sequence);
         Tensor weights = InfluenceMatrix.of(matrix).leverages_sqrt();
         LeversRender leversRender = //
             LeversRender.of(manifoldDisplay, sequence, origin, geometricLayer, graphics);
@@ -72,12 +72,12 @@ class Se2InvarianceDemo extends ControlPointsDemo {
       geometricLayer.pushMatrix(Se2Matrix.translation(Tensors.vector(10, 0)));
       try {
         TensorUnaryOperator lieGroupOR = lieGroup.actionR(param.xya);
-        Tensor allR = Slash.of(controlPointsAll, lieGroupOR);
+        Tensor allR = TensorMap.of(lieGroupOR, controlPointsAll);
         TensorUnaryOperator lieGroupOp = lieGroup.actionL(lieGroup.invert(allR.get(0)));
-        Tensor result = Slash.of(allR, lieGroupOp);
+        Tensor result = TensorMap.of(lieGroupOp, allR);
         Tensor sequence = result.extract(1, result.length());
         Tensor origin = result.get(0);
-        Tensor matrix = Slash.of(sequence, lieGroup.tangentSpace(origin).log());
+        Tensor matrix = TensorMap.of(lieGroup.tangentSpace(origin).log(), sequence);
         Tensor weights = InfluenceMatrix.of(matrix).leverages_sqrt();
         LeversRender leversRender = //
             LeversRender.of(manifoldDisplay, sequence, origin, geometricLayer, graphics);

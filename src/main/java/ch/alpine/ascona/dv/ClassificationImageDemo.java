@@ -31,8 +31,8 @@ import ch.alpine.sophis.dv.Sedarim;
 import ch.alpine.sophus.api.Manifold;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalars;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.api.TensorUnaryOperator;
@@ -106,7 +106,7 @@ class ClassificationImageDemo extends ControlPointsDemo {
   private void shuffle() {
     int n = param0.size;
     ManifoldDisplay manifoldDisplay = manifoldDisplay();
-    Tensor tensor = Slash.of(RandomSample.of(manifoldDisplay.randomSampleInterface(), n), manifoldDisplay::point2xya);
+    Tensor tensor = TensorMap.of(manifoldDisplay::point2xya, RandomSample.of(manifoldDisplay.randomSampleInterface(), n));
     setControlPointsSe2(tensor);
     // assignment of random labels to points
     int k = param0.labels;

@@ -13,8 +13,8 @@ import ch.alpine.bridge.gfx.GeometricLayer;
 import ch.alpine.sophis.crv.d2.PolygonCentroid;
 import ch.alpine.sophis.crv.dub.DubinsGenerator;
 import ch.alpine.sophis.fit.MinTriangleAreaSquared;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.jet.AffineAppend;
 import ch.alpine.tensor.red.Times;
@@ -26,7 +26,7 @@ class MinTriangleAreaSquaredDemo extends EuclideanPlaneDemo {
   public MinTriangleAreaSquaredDemo() {
     Tensor blub = Tensors.fromString("{{1, 0, 0}, {0, 1, 0}, {2, 0, 2.5708}, {1, 0, 2.1}}");
     setControlPointsSe2(DubinsGenerator.of(Tensors.vector(0, 0, 0), //
-        Slash.of(blub, Times.operator(Tensors.vector(2, 1, 1)))));
+        TensorMap.of(Times.operator(Tensors.vector(2, 1, 1)), blub)));
   }
 
   @Override
@@ -40,7 +40,7 @@ class MinTriangleAreaSquaredDemo extends EuclideanPlaneDemo {
     Tensor sequence = getGeodesicControlPoints();
     if (0 < sequence.length()) {
       new PathRender(ColorStroke.CURVE, sequence, true).render(geometricLayer, graphics);
-      Tensor polygon = Slash.of(sequence, AffineAppend.M1);
+      Tensor polygon = TensorMap.of(AffineAppend.M1, sequence);
       Tensor weights = MinTriangleAreaSquared.INSTANCE.origin(polygon);
       {
         Tensor origin = weights.dot(polygon).extract(0, 2);

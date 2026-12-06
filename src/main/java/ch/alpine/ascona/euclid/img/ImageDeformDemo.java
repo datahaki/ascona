@@ -31,8 +31,8 @@ import ch.alpine.sophis.var.VariogramFunctions;
 import ch.alpine.sophus.bm.BiinvariantMean;
 import ch.alpine.sophus.hs.HomogeneousSpace;
 import ch.alpine.tensor.RealScalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.Flatten;
@@ -103,7 +103,7 @@ class ImageDeformDemo extends EuclideanPlaneDemo {
     ImageRender imageRender = new ImageRender(bufferedImage, cbb);
     imageRender.render(geometricLayer, graphics);
     Tensor sequence = getGeodesicControlPoints();
-    Tensor points = Slash.of(sequence, toImagePixel(bufferedImage.getHeight()));
+    Tensor points = TensorMap.of(toImagePixel(bufferedImage.getHeight()), sequence);
     manifoldDisplay.showPoints(ColorPairs.CONTROL_POINTS, RealScalar.of(100.), sequence) //
         .render(geometricLayer, graphics);
     {

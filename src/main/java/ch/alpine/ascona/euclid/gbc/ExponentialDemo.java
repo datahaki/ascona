@@ -29,8 +29,8 @@ import ch.alpine.sophus.api.Manifold;
 import ch.alpine.sophus.lie.se2.Se2Matrix;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.alg.PadRight;
 import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.lie.rot.CirclePoints;
@@ -63,7 +63,7 @@ class ExponentialDemo extends EuclideanPlaneDemo {
       final Tensor origin = optional.get();
       Manifold manifold = manifoldDisplay.manifold();
       final Tensor sequence = placeWrap.getSequence();
-      final Tensor levers2 = Slash.of(sequence, manifold.tangentSpace(origin).log());
+      final Tensor levers2 = TensorMap.of(manifold.tangentSpace(origin).log(), sequence);
       {
         Tensor hull = ConvexHull2D.of(sequence);
         new PathRender(ColorStroke.CURVE, hull, true) //

@@ -17,8 +17,8 @@ import ch.alpine.bridge.ref.ann.FieldSlider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.sophis.crv.GeodesicBSplineFunction;
 import ch.alpine.sophus.lie.rn.RGroup;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Last;
 import ch.alpine.tensor.alg.Ordering;
@@ -61,8 +61,8 @@ class NonuniformSplineDemo extends EuclideanPlaneDemo {
       Tensor _effective = control;
       // ---
       int[] array = Ordering.INCREASING.of(_effective.get(Tensor.ALL, 0));
-      Tensor x = Slash.of(array, i -> _effective.get(i, 0));
-      Tensor y = Slash.of(array, i -> _effective.get(i, 1));
+      Tensor x = TensorMap.of(i -> _effective.get(i, 0), array);
+      Tensor y = TensorMap.of(i -> _effective.get(i, 1), array);
       ScalarTensorFunction scalarTensorFunction = //
           GeodesicBSplineFunction.of(RGroup.INSTANCE, _degree, x, y);
       Clip clip = Clips.interval(x.Get(0), Last.of(x));

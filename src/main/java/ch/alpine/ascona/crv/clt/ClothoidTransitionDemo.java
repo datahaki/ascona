@@ -22,8 +22,8 @@ import ch.alpine.sophus.clt.ClothoidBuilder;
 import ch.alpine.sophus.clt.ClothoidSampler;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.alg.Join;
 import ch.alpine.tensor.alg.Reverse;
 import ch.alpine.tensor.col.ColorDataLists;
@@ -77,12 +77,12 @@ class ClothoidTransitionDemo extends ClothoidSequenceDemo {
             .render(geometricLayer, graphics);
       if (param.plot)
         show.add(ListLinePlot.of(samples, RnLineTrim.TRIPLE_REDUCE_EXTRAPOLATION.apply( //
-            Slash.of(linearized, Extract2D.FUNCTION))));
+            TensorMap.of(Extract2D.FUNCTION, linearized))));
       if (param.shade) {
         Tensor ofs = AngleVector.of(param.angle).multiply(param.width);
-        Tensor center = Slash.of(linearized, Extract2D.FUNCTION);
-        Tensor hi = Slash.of(center, ofs::add);
-        Tensor lo = Slash.of(center, ofs.negate()::add);
+        Tensor center = TensorMap.of(Extract2D.FUNCTION, linearized);
+        Tensor hi = TensorMap.of(ofs::add, center);
+        Tensor lo = TensorMap.of(ofs.negate()::add, center);
         graphics.setColor(new Color(128, 128, 128, 64));
         Path2D path2d = geometricLayer.toPath2D(Join.of(hi, Reverse.of(lo)), true);
         graphics.setStroke(new BasicStroke());

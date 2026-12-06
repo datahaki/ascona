@@ -39,8 +39,8 @@ import ch.alpine.sophus.hs.s.SnPhongMean;
 import ch.alpine.sophus.hs.s.Sphere;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Subdivide;
 import ch.alpine.tensor.mat.Tolerance;
@@ -134,7 +134,7 @@ class BiinvariantMeanDemo extends ControlPointsDemo {
       graphics.setStroke(STROKE);
       for (Tensor point : sequence) {
         Tensor curve = Subdivide.of(0, 1, 20).maps(homogeneousSpace.curve(point, mean));
-        graphics.draw(geometricLayer.toPath2D(Slash.of(curve, manifoldDisplay.point2xy())));
+        graphics.draw(geometricLayer.toPath2D(TensorMap.of(manifoldDisplay.point2xy(), curve)));
       }
     }
     graphics.setStroke(new BasicStroke());

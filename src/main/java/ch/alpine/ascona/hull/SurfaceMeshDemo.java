@@ -26,8 +26,8 @@ import ch.alpine.sophis.srf.d3.PlatonicSolid;
 import ch.alpine.sophus.api.GeodesicSpace;
 import ch.alpine.sophus.hs.HomogeneousSpace;
 import ch.alpine.tensor.Rational;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Sort;
 import ch.alpine.tensor.alg.Subdivide;
@@ -67,7 +67,7 @@ class SurfaceMeshDemo extends ControlPointsDemo {
   private void compute() {
     surfaceMesh = param.mesh.surfaceMesh();
     if (getSelectedMD().equals(ManifoldDisplays.S2))
-      surfaceMesh.vrt = Slash.of(surfaceMesh.vrt, Vector2Norm.NORMALIZE);
+      surfaceMesh.vrt = TensorMap.of(Vector2Norm.NORMALIZE, surfaceMesh.vrt);
     setControlPointsSe2(surfaceMesh.vrt);
   }
 

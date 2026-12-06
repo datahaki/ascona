@@ -20,8 +20,8 @@ import ch.alpine.sophis.fit.Se2RigidMotionFit;
 import ch.alpine.sophus.lie.se2.Se2CoveringGroup;
 import ch.alpine.sophus.lie.se2.Se2ForwardAction;
 import ch.alpine.tensor.RealScalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Append;
 import ch.alpine.tensor.alg.Array;
@@ -68,7 +68,7 @@ class RigidMotionFitDemo extends EuclideanPlaneDemo {
   public synchronized void render(GeometricLayer geometricLayer, Graphics2D graphics) {
     Tensor sequence = getGeodesicControlPoints();
     {
-      Tensor target = Slash.of(sequence, R2Display.INSTANCE::xya2point);
+      Tensor target = TensorMap.of(R2Display.INSTANCE::xya2point, sequence);
       Tensor solve = Se2RigidMotionFit.of(points, target);
       Se2Display.INSTANCE.showPoints(ColorPairs.ORIGIN, RealScalar.ONE, Tensors.of(solve)) //
           .render(geometricLayer, graphics);
