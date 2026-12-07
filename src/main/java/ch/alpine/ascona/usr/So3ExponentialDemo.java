@@ -19,9 +19,7 @@ import ch.alpine.tensor.col.ColorDataGradients;
 import ch.alpine.tensor.img.Raster;
 
 @ReflectionMarker
-enum So3ExponentialDemo implements ManipulateProvider {
-  INSTANCE;
-
+class So3ExponentialDemo implements ManipulateProvider {
   private static final int RES = 192;
   private static final Tensor RE = Subdivide.of(-4, +4, RES - 1);
   private static final Tensor IM = Subdivide.of(-4, +4, RES - 1);
@@ -50,6 +48,6 @@ enum So3ExponentialDemo implements ManipulateProvider {
   static void main() {
     // TODO when value was changed... than window close launches listener again!
     // ... this is probably intentional e.g. in order to ensure saving params
-    INSTANCE.runStandalone();
+    new So3ExponentialDemo().runStandalone();
   }
 }
