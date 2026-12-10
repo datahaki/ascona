@@ -29,7 +29,7 @@ import ch.alpine.tensor.mat.ex.MatrixExp;
 import ch.alpine.tensor.pdf.RandomSample;
 import ch.alpine.tensor.pdf.RandomSampleInterface;
 
-class SnRotationDemo extends ManifoldDisplayDemo implements RenderInterface {
+class SnRotationDemo extends ManifoldDisplayDemo {
   @ReflectionMarker
   static class Param {
     @FieldSelectionArray({ "2", "3", "4", "5", "6", "7", "8", "10", "15", "20" })
