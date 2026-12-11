@@ -10,8 +10,6 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 
-import javax.swing.JToggleButton;
-
 import ch.alpine.ascony.api.LogWeightings;
 import ch.alpine.ascony.dis.ManifoldDisplay;
 import ch.alpine.ascony.dis.ManifoldDisplays;
@@ -52,15 +50,12 @@ final class R2BarycentricCoordinateDemo extends AbstractScatteredSetWeightingDem
     // list.addAll(List.of(MixedLogWeightings.values()));
     return list;
   }
-
   // ---
-  private final JToggleButton jToggleEntire = new JToggleButton("entire");
 
   public R2BarycentricCoordinateDemo() {
     super(list2());
     geometricComponent().addRenderInterfaceBackground(AxesRender.INSTANCE);
     weightingsParam.logWeightings = LogWeightings.COORDINATE;
-    jToolBar().add(jToggleEntire);
     setControlPointsSe2(Tensors.fromString("{{0, -2, 0}, {3, -2, -1}, {4, 2, 1}, {-1, 3, 2}}"));
     Tensor pvm = PvmBuilder.rhs().setOffset(200, 600).setPerPixel(100).digest();
     geometricComponent().setModel2Pixel(pvm);

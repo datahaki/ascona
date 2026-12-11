@@ -30,7 +30,7 @@ import ch.alpine.tensor.red.Nest;
 class CurveSubdivisionDemo extends PointSequenceDemo {
   @ReflectionMarker
   static class Param {
-    public final CurvatureParam cp = new CurvatureParam();
+    public final CurvatureParam curvature = new CurvatureParam();
     public CurveSubdivisionSchemes scheme = CurveSubdivisionSchemes.BSPLINE1;
     @FieldSelectionArray({ "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10" })
     public Integer refine = 5;
@@ -38,7 +38,7 @@ class CurveSubdivisionDemo extends PointSequenceDemo {
     public Boolean cyclic = false;
     public Boolean symi = true;
     public Boolean comb = true;
-    public final CurveSubdivisionParam csp = CurveSubdivisionParam.GLOBAL;
+    public final CurveSubdivisionParam subdivision = CurveSubdivisionParam.GLOBAL;
   }
 
   private final Param param;
@@ -95,7 +95,7 @@ class CurveSubdivisionDemo extends PointSequenceDemo {
         Curvature2DRender.of(euclidXY, cyclic, param.comb).render(geometricLayer, graphics);
       if (levels < 5)
         manifoldDisplay.showPoints(ColorPairs.INTERMEDIATE, RealScalar.ONE, refined).render(geometricLayer, graphics);
-      param.cp.spawnXY(manifoldDisplay, euclidXY, new Rectangle(0, 0, 400, 300)) //
+      param.curvature.spawnXY(manifoldDisplay, euclidXY, new Rectangle(0, 0, 400, 300)) //
           .render(geometricLayer, graphics);
     } catch (Exception exception) {
       // ---

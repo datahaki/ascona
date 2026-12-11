@@ -5,8 +5,6 @@ import java.awt.Graphics2D;
 import java.util.Collection;
 import java.util.Optional;
 
-import javax.swing.JToggleButton;
-
 import ch.alpine.ascony.dat.PlaceWrap;
 import ch.alpine.ascony.dis.ManifoldDisplay;
 import ch.alpine.ascony.dis.ManifoldDisplays;
@@ -15,6 +13,7 @@ import ch.alpine.ascony.ren.LeversRender;
 import ch.alpine.ascony.win.ControlPointType;
 import ch.alpine.ascony.win.ControlPointsDemo;
 import ch.alpine.bridge.gfx.GeometricLayer;
+import ch.alpine.bridge.ref.util.FieldsEditor;
 import ch.alpine.sophis.dv.Biinvariants;
 import ch.alpine.sophis.noise.SimplexContinuousNoise;
 import ch.alpine.sophus.lie.LieGroup;
@@ -25,15 +24,18 @@ import ch.alpine.tensor.qty.Quantity;
 import ch.alpine.tensor.qty.Timing;
 
 class Se2AnimationDemo extends ControlPointsDemo {
-  private final JToggleButton jToggleAnimate = new JToggleButton("animate");
+  private final AnimateToggle animateToggle;
   private final Timing timing = Timing.started();
   // ---
   private Tensor snapshotUncentered;
   private Tensor snapshot;
 
   public Se2AnimationDemo() {
-    jToggleAnimate.addActionListener(_ -> {
-      if (jToggleAnimate.isSelected()) {
+    super(animateToggle = new AnimateToggle());
+    registerObject(snapshot);
+    FieldsEditor fieldsEditor = fieldsEditor(animateToggle);
+    fieldsEditor.addUniversalListener(() -> {
+      if (animateToggle.animate) {
         snapshotUncentered = getControlPointsSe2();
         Tensor sequence = getGeodesicControlPoints();
         if (0 < sequence.length()) {
@@ -45,7 +47,6 @@ class Se2AnimationDemo extends ControlPointsDemo {
       } else
         setControlPointsSe2(snapshotUncentered);
     });
-    jToolBar().add(jToggleAnimate);
     setControlPointsSe2(Tensors.fromString("{{0, 0, 0}, {1.5, -1, -1}, {2, 1, 1}, {-0.5, 1.5, 2}, {-1, -1.5, -2}, {-1.5, 0, 0.3}}"));
   }
 
@@ -73,7 +74,7 @@ class Se2AnimationDemo extends ControlPointsDemo {
     PlaceWrap placeWrap = new PlaceWrap(getGeodesicControlPoints());
     Optional<Tensor> optional = placeWrap.getOrigin();
     if (optional.isPresent()) {
-      if (jToggleAnimate.isSelected()) {
+      if (animateToggle.animate) {
         Tensor newPoints = Tensor
             .of(snapshot.stream().map(lieGroup.conjugation(random(10 + timing.seconds().multiply(Quantity.of(0.1, "s^-1")).number().doubleValue(), 0))));
         setControlPointsSe2(newPoints);

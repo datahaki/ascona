@@ -7,8 +7,7 @@ import java.awt.Rectangle;
 import java.util.Collection;
 import java.util.List;
 
-import javax.swing.JToggleButton;
-
+import ch.alpine.ascona.lev.AnimateToggle;
 import ch.alpine.ascony.api.LogWeightings;
 import ch.alpine.ascony.crv.Box2D;
 import ch.alpine.ascony.dis.ManifoldDisplay;
@@ -24,6 +23,7 @@ import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.plt.ArrayPlot;
 import ch.alpine.bridge.gfx.GeometricLayer;
 import ch.alpine.bridge.math.Meshgrid;
+import ch.alpine.bridge.ref.util.FieldsEditor;
 import ch.alpine.sophis.dv.Biinvariants;
 import ch.alpine.sophis.dv.Sedarim;
 import ch.alpine.sophis.noise.SimplexContinuousNoise;
@@ -46,22 +46,20 @@ final class R2ScatteredSetCoordinateDemo extends AbstractScatteredSetWeightingDe
   private static final double RANGE = 5;
   private final CoordinateBoundingBox cbb = Box2D.xy(Clips.absolute(RANGE));
   // ---
-  private final JToggleButton jToggleAnimate = new JToggleButton("animate");
+  private final AnimateToggle animateToggle = new AnimateToggle();
   private final Timing timing = Timing.started();
   // ---
   private Tensor snapshot;
 
   public R2ScatteredSetCoordinateDemo() {
     super(List.of(LogWeightings.values()));
-    {
-      jToggleAnimate.addActionListener(_ -> {
-        if (jToggleAnimate.isSelected())
-          snapshot = getControlPointsSe2();
-        else
-          setControlPointsSe2(snapshot);
-      });
-      jToolBar().add(jToggleAnimate);
-    }
+    FieldsEditor registerObject = registerObject(animateToggle);
+    registerObject.addUniversalListener(() -> {
+      if (animateToggle.animate)
+        snapshot = getControlPointsSe2();
+      else
+        setControlPointsSe2(snapshot);
+    });
     geometricComponent().addRenderInterfaceBackground(RegionRenders.of(cbb));
     setControlPointsSe2(Tensors.fromString("{{2, -3, 1.5}, {3, 5, 1}, {-4, -3, 1}, {-5, 3, 2}}"));
     setControlPointsSe2(Tensors.fromString( //
@@ -83,7 +81,7 @@ final class R2ScatteredSetCoordinateDemo extends AbstractScatteredSetWeightingDe
   @Override
   public void render(GeometricLayer geometricLayer, Graphics2D graphics) {
     ColorDataGradient colorDataGradient = scatteredSetParam.cdg;
-    if (jToggleAnimate.isSelected()) {
+    if (animateToggle.animate) {
       double toc = timing.seconds().multiply(Quantity.of(0.3, "s^-1")).number().doubleValue();
       int n = snapshot.length();
       Tensor control = Tensors.reserve(n);

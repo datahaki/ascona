@@ -23,7 +23,6 @@ import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.plt.ArrayPlot;
 import ch.alpine.bridge.gfx.GeometricLayer;
 import ch.alpine.bridge.ref.util.FieldsEditor;
-import ch.alpine.bridge.ref.util.ToolbarFieldsEditor;
 import ch.alpine.tensor.DoubleScalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
@@ -42,7 +41,7 @@ final class PlanarScatteredSetCoordinateDemo extends AbstractScatteredSetWeighti
   public PlanarScatteredSetCoordinateDemo() {
     super(List.of(LogWeightings.WEIGHTING));
     {
-      FieldsEditor fieldsEditor = ToolbarFieldsEditor.addToComponent(dequeGenesisProperties, jToolBar());
+      FieldsEditor fieldsEditor = registerObject(dequeGenesisProperties);
       fieldsEditor.addUniversalListener(this::recompute);
     }
     addChangeListener(this::recompute);
