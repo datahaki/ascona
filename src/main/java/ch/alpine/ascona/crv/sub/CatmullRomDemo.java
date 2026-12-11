@@ -39,7 +39,7 @@ import ch.alpine.tensor.sca.Clips;
 class CatmullRomDemo extends PointSequenceDemo {
   @ReflectionMarker
   static class Param {
-    public final CurvatureParam cp = new CurvatureParam();
+    public final CurvatureParam curvatureParam = new CurvatureParam();
     @FieldPreferredWidth(100)
     @FieldSelectionArray({ "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "20" })
     public Integer refine = 5;
@@ -97,7 +97,7 @@ class CatmullRomDemo extends PointSequenceDemo {
       if (manifoldDisplay.isXYeuclid())
         Curvature2DRender.of(euclidXY, false).render(geometricLayer, graphics);
       new PathRender(ColorStroke.CURVE, euclidXY, false).render(geometricLayer, graphics);
-      param.cp.spawnXY(manifoldDisplay, euclidXY, new Rectangle(0, 0, 400, 300)) //
+      param.curvatureParam.spawnXY(manifoldDisplay, euclidXY, new Rectangle(0, 0, 400, 300)) //
           .render(geometricLayer, graphics);
     }
   }

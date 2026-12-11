@@ -30,7 +30,7 @@ import ch.alpine.tensor.itp.BezierFunction;
 class BezierFunctionDemo extends PointSequenceDemo {
   @ReflectionMarker
   static class Param {
-    public final CurvatureParam cp = new CurvatureParam();
+    public final CurvatureParam curvatureParam = new CurvatureParam();
     @FieldSlider
     @FieldClip(min = "0", max = "10")
     public Integer refine = 6;
@@ -81,7 +81,7 @@ class BezierFunctionDemo extends PointSequenceDemo {
         new PathRender(ColorStroke.CURVE, euclidXY, false).render(geometricLayer, graphics);
         if (levels < 5)
           manifoldDisplay.showPoints(ColorPairs.INTERMEDIATE, RealScalar.ONE, refined).render(geometricLayer, graphics);
-        param.cp.spawnXY(manifoldDisplay, euclidXY, new Rectangle(0, 0, 400, 300)) //
+        param.curvatureParam.spawnXY(manifoldDisplay, euclidXY, new Rectangle(0, 0, 400, 300)) //
             .render(geometricLayer, graphics);
       } catch (Exception e) {
         System.err.println("unstable");

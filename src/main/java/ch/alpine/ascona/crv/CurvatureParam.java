@@ -15,10 +15,10 @@ import ch.alpine.tensor.Tensor;
 /** class is used in other projects outside of owl */
 @ReflectionMarker
 public final class CurvatureParam {
-  public Boolean curvt = true;
+  public Boolean curvature = true;
 
   public final RenderInterface spawnXY(ManifoldDisplay manifoldDisplay, Tensor tensor, Rectangle rectangle) {
-    return curvt && manifoldDisplay.isXYeuclid() && 1 < tensor.length() //
+    return curvature && manifoldDisplay.isXYeuclid() && 1 < tensor.length() //
         ? new RenderInterface() {
           @Override
           public void render(GeometricLayer geometricLayer, Graphics2D graphics) {

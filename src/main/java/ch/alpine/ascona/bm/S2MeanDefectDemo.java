@@ -50,10 +50,9 @@ class S2MeanDefectDemo extends ControlPointsDemo {
   @ReflectionMarker
   static class Param {
     @FieldSelectionArray({ "10", "20", "30", "50", "75", "100", "150", "200", "250" })
-    public Integer imgres = 20;
-    @FieldLabel("color data gradient")
-    public ColorDataGradients colorDataGradients = ColorDataGradients.PARULA;
-    public ColorDataGradients cdg = ColorDataGradients.EMBER;
+    public Integer resolution = 20;
+    public ColorDataGradients cdgImage = ColorDataGradients.PARULA;
+    public ColorDataGradients cdgArrow = ColorDataGradients.EMBER;
     public Boolean vector = true;
     @FieldLabel("weights")
     public Tensor user_weights = Tensors.vector(3, 2, -2);
@@ -94,11 +93,15 @@ class S2MeanDefectDemo extends ControlPointsDemo {
     public TSF() {
       sequence = getGeodesicControlPoints();
       int n = sequence.length();
-      weights = NormalizeTotal.FUNCTION.apply(param.weights(n).maps(N.DOUBLE));
+      weights = n == 0 //
+          ? Tensors.empty()
+          : NormalizeTotal.FUNCTION.apply(param.weights(n).maps(N.DOUBLE));
     }
 
     @Override
     public Scalar apply(Tensor xyz) {
+      if (sequence.length() == 0)
+        return RealScalar.ZERO;
       MeanDefect meanDefect = MeanDefect.of(sequence, weights, new STangentSpace(xyz));
       return FrobeniusNorm.of(meanDefect.tangent());
     }
@@ -115,12 +118,12 @@ class S2MeanDefectDemo extends ControlPointsDemo {
     ManifoldDisplay manifoldDisplay = manifoldDisplay();
     ArrayFunction<Scalar> arrayFunction = new ArrayFunction<>(new TSF(), DoubleScalar.INDETERMINATE);
     CoordinateBoundingBox cbb = manifoldDisplay.d2Raster_coordinateBoundingBox();
-    Tensor raster = manifoldDisplay.d2Raster().of(arrayFunction, cbb, param.imgres);
-    Showable showable = ImagePlot.of(ImageFormat.of(Rescale.of(raster).maps(param.colorDataGradients)), cbb);
+    Tensor raster = manifoldDisplay.d2Raster().of(arrayFunction, cbb, param.resolution);
+    Showable showable = ImagePlot.of(ImageFormat.of(Rescale.of(raster).maps(param.cdgImage)), cbb);
     showable.setLabel("norm of mean defect");
     show.add(showable);
     if (param.vector) {
-      VectorPlot vectorPlot = VectorPlot.of(p -> arrow(tsf, p), cbb, param.cdg);
+      VectorPlot vectorPlot = VectorPlot.of(p -> arrow(tsf, p), cbb, param.cdgArrow);
       show.add(vectorPlot);
     }
     show.render(graphics, geometricLayer.toRectangle(cbb).orElseThrow());
@@ -137,7 +140,7 @@ class S2MeanDefectDemo extends ControlPointsDemo {
 
   public static Tensor arrow(TSF tsf, Tensor p) {
     Scalar z2 = RealScalar.ONE.subtract(Vector2NormSquared.of(p));
-    if (Sign.isPositive(z2)) {
+    if (Sign.isPositive(z2) && 0 < tsf.sequence.length()) {
       Scalar z = Sqrt.FUNCTION.apply(z2);
       Tensor xyz = Append.of(p, z);
       MeanDefect meanDefect = MeanDefect.of(tsf.sequence, tsf.weights, new STangentSpace(xyz));

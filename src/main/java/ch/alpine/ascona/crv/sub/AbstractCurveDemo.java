@@ -24,7 +24,7 @@ import ch.alpine.tensor.Tensors;
 abstract class AbstractCurveDemo extends PointSequenceDemo {
   @ReflectionMarker
   static class AbstractCurveParam {
-    public Boolean symb = true;
+    public Boolean symbolic = true;
     public final CurvatureParam cp = new CurvatureParam();
     @FieldSelectionArray({ "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10" })
     public Integer degree = 3;
@@ -50,7 +50,7 @@ abstract class AbstractCurveDemo extends PointSequenceDemo {
   public final void render(GeometricLayer geometricLayer, Graphics2D graphics) {
     Tensor control = getGeodesicControlPoints();
     if (!Tensors.isEmpty(control)) {
-      if (abstractCurveParam.symb)
+      if (abstractCurveParam.symbolic)
         graphics.drawImage(createImage(), 0, 0, null);
       Tensor refined = protected_render(geometricLayer, graphics, control);
       Tensor euclidXY = TensorMap.of(manifoldDisplay().point2xy(), refined);

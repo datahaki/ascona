@@ -26,7 +26,7 @@ class DeformationDemo extends AbstractDeformationDemo {
   static class Param1 {
     public LogWeightings logWeightings = LogWeightings.COORDINATE;
     public final BiinvariantsParam biinvariantsParam = BiinvariantsParam.okay();
-    public VariogramFunctions vf = VariogramFunctions.INVERSE_POWER;
+    public VariogramFunctions variogramFunctions = VariogramFunctions.INVERSE_POWER;
     public Scalar beta = RealScalar.TWO;
     @FieldSelectionArray({ "20", "30", "50" })
     public Integer refine = 20;
@@ -34,7 +34,7 @@ class DeformationDemo extends AbstractDeformationDemo {
     public transient Fuse snap = new Fuse(true); // true intentional
 
     public ScalarUnaryOperator variogram() {
-      return vf.of(beta);
+      return variogramFunctions.of(beta);
     }
   }
 
