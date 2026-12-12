@@ -25,6 +25,7 @@ import ch.alpine.sophus.hs.HomogeneousSpace;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.qty.Quantity;
 
 class HermiteDatasetDemo extends AbstractHermiteDatasetDemo {
@@ -85,7 +86,6 @@ class HermiteDatasetDemo extends AbstractHermiteDatasetDemo {
       new Se2HermiteRender(refined, Quantity.of(0.3, "s")).render(geometricLayer, graphics);
     if (paran.diff) {
       Tensor deltas = refined.get(Tensor.ALL, 1);
-      int dims = deltas.get(0).length();
       if (0 < deltas.length()) {
         Show show = StaticHelper.listPlot(deltas, delta, levels);
         Dimension dimension = geometricComponent().getSize();

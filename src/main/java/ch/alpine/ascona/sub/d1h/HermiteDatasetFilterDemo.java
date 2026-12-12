@@ -22,6 +22,7 @@ import ch.alpine.sophus.lie.LieGroup;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.Unprotect;
 
 class HermiteDatasetFilterDemo extends AbstractHermiteDatasetDemo {
   private static final int WIDTH = 640;
@@ -64,7 +65,6 @@ class HermiteDatasetFilterDemo extends AbstractHermiteDatasetDemo {
         .render(geometricLayer, graphics);
     if (paran.derivat) {
       Tensor deltas = refined.get(Tensor.ALL, 1);
-      int dims = deltas.get(0).length();
       if (0 < deltas.length()) {
         Show show = StaticHelper.listPlot(deltas, delta, levels);
         Dimension dimension = geometricComponent().getSize();

@@ -32,6 +32,7 @@ import ch.alpine.sophus.lie.LieGroup;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
 import ch.alpine.tensor.api.TensorUnaryOperator;
@@ -135,7 +136,8 @@ abstract class AbstractSpectrogramDemo extends ManifoldDisplayDemo {
       Scalar sampleRate = UnitSystem.SI().apply(posHz.samplingRate());
       Tensor speeds = lieDifferences.apply(refined).multiply(sampleRate);
       if (0 < speeds.length()) {
-        int dims = speeds.get(0).length();
+        
+        int dims = Unprotect.dimension1Hint(speeds);
         Show show = new Show();
         show.setShowLabel(plotLabel());
         // show.getAxisX().setLabel("sample no.");
