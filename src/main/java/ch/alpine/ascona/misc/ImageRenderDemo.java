@@ -1,5 +1,5 @@
 // code by jph
-package ch.alpine.ascona.usr;
+package ch.alpine.ascona.misc;
 
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;

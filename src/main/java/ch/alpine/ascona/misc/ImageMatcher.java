@@ -1,5 +1,5 @@
 // code by jph
-package ch.alpine.ascona.usr;
+package ch.alpine.ascona.misc;
 
 import java.io.IOException;
 import java.nio.file.Path;
