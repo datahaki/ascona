@@ -26,7 +26,7 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.col.ColorDataIndexed;
 import ch.alpine.tensor.col.ColorDataLists;
-import ch.alpine.tensor.sca.Round;
+import ch.alpine.tensor.io.DecimalForm;
 
 class SpearheadDemo extends ClothoidBaseDemo {
   private static final ColorDataIndexed COLOR_DATA_INDEXED = ColorDataLists._097.cyclic().deriveWithAlpha(128);
@@ -62,9 +62,9 @@ class SpearheadDemo extends ClothoidBaseDemo {
     Scalar area = PolygonArea.of(polygon);
     Tensor centroid = PolygonCentroid.of(polygon);
     graphics.setColor(Color.DARK_GRAY);
-    graphics.drawString("" + area.maps(Round._5), 100, 100);
-    graphics.drawString("" + xya.maps(Round._5), 100, 120);
-    graphics.drawString("" + res.maps(Round._5), 100, 140);
+    graphics.drawString("" + area.maps(DecimalForm._5), 100, 100);
+    graphics.drawString("" + xya.maps(DecimalForm._5), 100, 120);
+    graphics.drawString("" + res.maps(DecimalForm._5), 100, 140);
     Point2D point2d = geometricLayer.toPoint2D(centroid);
     graphics.drawRect((int) point2d.getX() - 2, (int) point2d.getY() - 2, 4, 4);
     Tensor tensor = Spearhead.normal(xya, res, param.area);

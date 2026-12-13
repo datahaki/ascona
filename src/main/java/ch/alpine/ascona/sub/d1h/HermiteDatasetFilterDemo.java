@@ -22,7 +22,6 @@ import ch.alpine.sophus.lie.LieGroup;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Unprotect;
 
 class HermiteDatasetFilterDemo extends AbstractHermiteDatasetDemo {
   private static final int WIDTH = 640;

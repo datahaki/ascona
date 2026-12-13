@@ -136,7 +136,6 @@ abstract class AbstractSpectrogramDemo extends ManifoldDisplayDemo {
       Scalar sampleRate = UnitSystem.SI().apply(posHz.samplingRate());
       Tensor speeds = lieDifferences.apply(refined).multiply(sampleRate);
       if (0 < speeds.length()) {
-        
         int dims = Unprotect.dimension1Hint(speeds);
         Show show = new Show();
         show.setShowLabel(plotLabel());

@@ -36,6 +36,7 @@ import ch.alpine.tensor.alg.Flatten;
 import ch.alpine.tensor.alg.PadRight;
 import ch.alpine.tensor.col.ColorDataIndexed;
 import ch.alpine.tensor.col.ColorDataLists;
+import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.mat.Tolerance;
 import ch.alpine.tensor.pdf.Distribution;
 import ch.alpine.tensor.pdf.RandomSample;
@@ -44,7 +45,6 @@ import ch.alpine.tensor.pdf.RandomVariate;
 import ch.alpine.tensor.pdf.c.UniformDistribution;
 import ch.alpine.tensor.qty.Timing;
 import ch.alpine.tensor.sca.Clips;
-import ch.alpine.tensor.sca.Round;
 
 /** the control points are the seeds of the K-Means iteration */
 class KMeansDemo extends ControlPointsDemo {
@@ -137,7 +137,7 @@ class KMeansDemo extends ControlPointsDemo {
     ManifoldDisplay manifoldDisplay = manifoldDisplay();
     HomogeneousSpace homogeneousSpace = manifoldDisplay.homogeneousSpace();
     if (Objects.nonNull(kMeans) && !param2.dataOnly) {
-      graphics.drawString("" + timing.seconds().maps(Round._6), 0, 20);
+      graphics.drawString("" + timing.seconds().maps(DecimalForm._6), 0, 20);
       Tensor partition = kMeans.partition();
       ColorDataIndexed cdi = param2.cdl.cyclic();
       ColorPairIndexed colorPairIndexed = new ColorPairIndexed(cdi, 64, 128);

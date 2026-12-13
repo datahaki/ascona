@@ -28,10 +28,10 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.alg.Subdivide;
 import ch.alpine.tensor.api.ScalarTensorFunction;
+import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.pdf.RandomSample;
 import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;
-import ch.alpine.tensor.sca.Round;
 
 class GeodesicDemo extends ControlPointsDemo {
   static final Stroke STROKE = //
@@ -87,7 +87,7 @@ class GeodesicDemo extends ControlPointsDemo {
     if (geodesicSpace instanceof TensorMetric tensorMetric) {
       Scalar pseudoDistance = tensorMetric.distance(p, q);
       graphics.setColor(Color.DARK_GRAY);
-      graphics.drawString("" + pseudoDistance.maps(Round._4), 10, 20);
+      graphics.drawString("" + pseudoDistance.maps(DecimalForm._4), 10, 20);
     }
     manifoldDisplay.showPoints(ColorPairs.INTERMEDIATE, RealScalar.ONE, Subdivide.of(0, 1, param.splits).maps(scalarTensorFunction)) //
         .render(geometricLayer, graphics);

@@ -25,7 +25,6 @@ import ch.alpine.sophus.hs.HomogeneousSpace;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.qty.Quantity;
 
 class HermiteDatasetDemo extends AbstractHermiteDatasetDemo {

@@ -29,13 +29,13 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.col.ColorDataIndexed;
 import ch.alpine.tensor.col.ColorDataLists;
+import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.opt.nd.Dbscan;
 import ch.alpine.tensor.pdf.Distribution;
 import ch.alpine.tensor.pdf.RandomVariate;
 import ch.alpine.tensor.pdf.c.NormalDistribution;
 import ch.alpine.tensor.pdf.c.UniformDistribution;
 import ch.alpine.tensor.qty.Timing;
-import ch.alpine.tensor.sca.Round;
 
 @ReflectionMarker
 class DbscanDemo implements ManipulateProvider, RenderInterface {
@@ -109,7 +109,7 @@ class DbscanDemo implements ManipulateProvider, RenderInterface {
     }
     {
       graphics.setColor(Color.GRAY);
-      graphics.drawString(seconds.maps(Round._4).toString(), 0, 40);
+      graphics.drawString(seconds.maps(DecimalForm._4).toString(), 0, 40);
     }
   }
 

@@ -16,8 +16,8 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.sca.Clip;
-import ch.alpine.tensor.sca.Round;
 
 record ClothoidTangentDefectShow(Scalar s1, Scalar s2, Clip clip) {
   public static ClothoidTangentDefectShow of(ClothoidContext clothoidContext, Clip clip) {
@@ -34,7 +34,7 @@ record ClothoidTangentDefectShow(Scalar s1, Scalar s2, Clip clip) {
     List<StringItem> list = new LinkedList<>();
     for (Tensor _l : clothoidSolutions.lambdas()) {
       Scalar l = (Scalar) _l;
-      list.add(StringItem.of(Tensors.of(l, l.zero()), "" + l.maps(Round._4)));
+      list.add(StringItem.of(Tensors.of(l, l.zero()), "" + l.maps(DecimalForm._4)));
     }
     show.add(StringPlot.of(list));
     return show;

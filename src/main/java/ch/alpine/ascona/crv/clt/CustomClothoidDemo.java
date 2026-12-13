@@ -29,10 +29,10 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.col.ColorDataIndexed;
 import ch.alpine.tensor.col.ColorDataLists;
+import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.lie.rot.CirclePoints;
 import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;
-import ch.alpine.tensor.sca.Round;
 
 /** shows several solutions to the clothoid fit problem
  * including the complex function over the real line */
@@ -53,7 +53,7 @@ class CustomClothoidDemo extends ClothoidBaseDemo {
     final ClothoidTangentDefect clothoidTangentDefect = ClothoidTangentDefect.of(clothoidContext);
     final ClothoidSolutions clothoidSolutions = new ClothoidSolutions(clothoidTangentDefect, clip);
     // ---
-    String params = "s1=" + clothoidContext.s1().maps(Round._4) + " s2=" + clothoidContext.s2().maps(Round._4);
+    String params = "s1=" + clothoidContext.s1().maps(DecimalForm._4) + " s2=" + clothoidContext.s2().maps(DecimalForm._4);
     // ---
     {
       geometricLayer.pushMatrix(Se2Matrix.translation(Tensors.of(clothoidContext.s1(), clothoidContext.s2())));

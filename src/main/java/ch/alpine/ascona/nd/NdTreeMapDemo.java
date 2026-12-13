@@ -22,6 +22,7 @@ import ch.alpine.sophus.lie.se2.Se2Matrix;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.mat.DiagonalMatrix;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
 import ch.alpine.tensor.opt.nd.CoordinateBounds;
@@ -33,7 +34,6 @@ import ch.alpine.tensor.pdf.RandomSample;
 import ch.alpine.tensor.qty.Timing;
 import ch.alpine.tensor.red.Max;
 import ch.alpine.tensor.sca.Abs;
-import ch.alpine.tensor.sca.Round;
 
 class NdTreeMapDemo extends ManifoldDisplayDemo {
   @ReflectionMarker
@@ -131,7 +131,7 @@ class NdTreeMapDemo extends ManifoldDisplayDemo {
     }
     Scalar seconds = timing.seconds();
     graphics.setColor(Color.GRAY);
-    graphics.drawString(String.format("%d %d %s", triple.ndMap().size(), collection.size(), seconds.maps(Round._3)), 0, 40);
+    graphics.drawString(String.format("%d %d %s", triple.ndMap().size(), collection.size(), seconds.maps(DecimalForm._3)), 0, 40);
     graphics.setColor(new Color(255, 0, 0, 128));
     if (param1.nearest) {
       Optional<Scalar> optional = collection.stream() //

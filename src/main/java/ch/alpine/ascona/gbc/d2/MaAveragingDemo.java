@@ -38,6 +38,7 @@ import ch.alpine.tensor.api.TensorScalarFunction;
 import ch.alpine.tensor.col.ColorDataGradients;
 import ch.alpine.tensor.ext.Cache;
 import ch.alpine.tensor.ext.HomeDirectory;
+import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.io.MathematicaFormat;
 import ch.alpine.tensor.mat.IdentityMatrix;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
@@ -46,7 +47,6 @@ import ch.alpine.tensor.qty.Timing;
 import ch.alpine.tensor.sca.Abs;
 import ch.alpine.tensor.sca.AbsSquared;
 import ch.alpine.tensor.sca.N;
-import ch.alpine.tensor.sca.Round;
 
 /** Reference:
  * "Circumscribed Quadrics in Barycentric Coordinates"
@@ -168,7 +168,7 @@ class MaAveragingDemo extends ControlPointsDemo {
     // ---
     graphics.setFont(new Font(Font.DIALOG, Font.PLAIN, 12));
     graphics.setColor(Color.GRAY);
-    graphics.drawString("compute: " + computeTime.maps(Round._3), 0, 12);
+    graphics.drawString("compute: " + computeTime.maps(DecimalForm._3), 0, 12);
   }
 
   static void main() {

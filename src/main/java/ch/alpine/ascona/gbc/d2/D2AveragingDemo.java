@@ -39,6 +39,7 @@ import ch.alpine.tensor.api.TensorScalarFunction;
 import ch.alpine.tensor.col.ColorDataGradient;
 import ch.alpine.tensor.col.ColorDataGradients;
 import ch.alpine.tensor.ext.Cache;
+import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
 import ch.alpine.tensor.pdf.Distribution;
 import ch.alpine.tensor.pdf.RandomVariate;
@@ -144,7 +145,7 @@ final class D2AveragingDemo extends ControlPointsDemo {
     leversRender.renderWeights(values);
     graphics.setFont(new Font(Font.DIALOG, Font.PLAIN, 12));
     graphics.setColor(Color.GRAY);
-    graphics.drawString("compute: " + computeTime.maps(Round._3), 0, 12);
+    graphics.drawString("compute: " + computeTime.maps(DecimalForm._3), 0, 12);
   }
 
   static void main() {

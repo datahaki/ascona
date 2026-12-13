@@ -36,9 +36,9 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.api.TensorUnaryOperator;
+import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.pdf.RandomSample;
 import ch.alpine.tensor.pdf.RandomSampleInterface;
-import ch.alpine.tensor.sca.Round;
 
 class Tsp2OptHeuristicDemo extends ManifoldDisplayDemo {
   @ReflectionMarker
@@ -114,7 +114,7 @@ class Tsp2OptHeuristicDemo extends ManifoldDisplayDemo {
     ManifoldDisplay manifoldDisplay = manifoldDisplay();
     TransitionSpace transitionSpace = manifoldDisplay.transitionSpace();
     graphics.setColor(Color.BLACK);
-    graphics.drawString(tsp2OptHeuristic.cost().maps(Round._5).toString(), 3, 450);
+    graphics.drawString(tsp2OptHeuristic.cost().maps(DecimalForm._5).toString(), 3, 450);
     Tensor sequence = control;
     graphics.setColor(new Color(128, 128, 128, 128));
     graphics.setStroke(new BasicStroke());
