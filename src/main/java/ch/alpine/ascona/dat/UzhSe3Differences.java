@@ -24,8 +24,8 @@ enum UzhSe3Differences {
 
   static void main() throws IOException {
     Path path = HomeDirectory.Ephemeral.mk_dirs(UzhSe3Differences.class.getSimpleName());
-    Path file = Path.of("/media/datahaki/media/resource/uzh/groundtruth", "outdoor_forward_5_davis.txt");
-    Tensor poses = UzhSe3TxtFormat.of(file).extract(0, 1200);
+    Path uzh3 = Path.of("/media/datahaki/media/resource/uzh/groundtruth", "outdoor_forward_5_davis.txt");
+    Tensor poses = UzhSe3TxtFormat.of(uzh3).extract(0, 1200);
     System.out.println(Dimensions.of(poses));
     MathematicaFormat.Put.of(path.resolve("MH_04_difficult_poses.file"), poses);
     System.out.println("differences");
