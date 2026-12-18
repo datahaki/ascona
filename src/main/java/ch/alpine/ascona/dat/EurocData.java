@@ -4,6 +4,7 @@ package ch.alpine.ascona.dat;
 import java.io.IOException;
 import java.nio.file.Path;
 
+import ch.alpine.extern.HomeDirectory;
 import ch.alpine.sophis.flt.CenterFilter;
 import ch.alpine.sophis.flt.ga.GeodesicCenter;
 import ch.alpine.sophus.lie.LieDifferences;
@@ -14,7 +15,6 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.alg.Dimensions;
 import ch.alpine.tensor.api.TensorUnaryOperator;
-import ch.alpine.tensor.ext.HomeDirectory;
 import ch.alpine.tensor.io.Import;
 import ch.alpine.tensor.io.MathematicaFormat;
 import ch.alpine.tensor.lie.rot.Quaternion;

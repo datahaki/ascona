@@ -9,6 +9,8 @@ import java.util.stream.IntStream;
 import java.util.zip.DataFormatException;
 
 import ch.alpine.ascony.msh.MatrixArray;
+import ch.alpine.extern.HomeDirectory;
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
@@ -19,8 +21,6 @@ import ch.alpine.tensor.alg.Flatten;
 import ch.alpine.tensor.alg.Outer;
 import ch.alpine.tensor.alg.Partition;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
-import ch.alpine.tensor.ext.HomeDirectory;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.img.ImageResize;
 import ch.alpine.tensor.io.Export;
 import ch.alpine.tensor.io.Import;

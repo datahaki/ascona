@@ -7,6 +7,7 @@ import java.util.Map;
 
 import ch.alpine.bridge.io.DeleteDirectory;
 import ch.alpine.bridge.util.DisjointSets;
+import ch.alpine.extern.HomeDirectory;
 import ch.alpine.sophus.clt.ClothoidSolutions;
 import ch.alpine.sophus.clt.ClothoidTangentDefect;
 import ch.alpine.tensor.RealScalar;
@@ -14,7 +15,6 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Subdivide;
-import ch.alpine.tensor.ext.HomeDirectory;
 import ch.alpine.tensor.io.Export;
 import ch.alpine.tensor.io.TableBuilder;
 import ch.alpine.tensor.num.Pi;

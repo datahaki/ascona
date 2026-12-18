@@ -3,7 +3,7 @@ package ch.alpine.ascona.bm;
 
 import java.awt.image.BufferedImage;
 
-import ch.alpine.tensor.ext.ResourceData;
+import ch.alpine.extern.ResourceData;
 
 enum VehicleStatic {
   INSTANCE;

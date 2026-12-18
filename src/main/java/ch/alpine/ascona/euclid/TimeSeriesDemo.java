@@ -90,7 +90,7 @@ class TimeSeriesDemo extends EuclideanPlaneDemo {
     if (optional.isPresent()) {
       Rectangle rectangle = optional.orElseThrow();
       CoordinateBoundingBox cbb = geometricLayer.fromRectangle(rectangle).orElseThrow();
-      show.setCbb(cbb);
+      show.setCbbNonDegenerate(cbb);
       if (!param.hide)
         show.render(graphics, rectangle);
     }

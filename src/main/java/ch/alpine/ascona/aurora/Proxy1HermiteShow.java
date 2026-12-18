@@ -4,6 +4,7 @@ package ch.alpine.ascona.aurora;
 import java.io.IOException;
 import java.nio.file.Path;
 
+import ch.alpine.extern.HomeDirectory;
 import ch.alpine.sophis.ref.d1h.Hermite1Subdivisions;
 import ch.alpine.sophis.ref.d1h.HermiteLoConfig;
 import ch.alpine.tensor.Parallelize;
@@ -12,7 +13,6 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Subdivide;
-import ch.alpine.tensor.ext.HomeDirectory;
 import ch.alpine.tensor.sca.N;
 import ch.alpine.tensor.sca.exp.Log;
 

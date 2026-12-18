@@ -4,10 +4,10 @@ package ch.alpine.ascona.crv.sub;
 import ch.alpine.ascony.sym.SymGeodesic;
 import ch.alpine.ascony.sym.SymScalar;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
+import ch.alpine.extern.Integers;
 import ch.alpine.sophis.flt.ga.GeodesicCenter;
 import ch.alpine.sophis.flt.ga.GeodesicExtrapolation;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.sca.win.WindowFunctions;
 
 class GeodesicSplitsDemo extends AbstractSplitsDemo {

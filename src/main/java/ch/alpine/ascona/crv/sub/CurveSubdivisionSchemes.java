@@ -3,6 +3,7 @@ package ch.alpine.ascona.crv.sub;
 
 import ch.alpine.ascony.dis.ManifoldDisplay;
 import ch.alpine.ascony.dis.R2Display;
+import ch.alpine.extern.Integers;
 import ch.alpine.sophis.api.CurveOperator;
 import ch.alpine.sophis.ref.d1.BSpline1CurveSubdivision;
 import ch.alpine.sophis.ref.d1.BSpline2CurveSubdivision;
@@ -27,7 +28,6 @@ import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Join;
 import ch.alpine.tensor.alg.Last;
 import ch.alpine.tensor.api.TensorUnaryOperator;
-import ch.alpine.tensor.ext.Integers;
 
 enum CurveSubdivisionSchemes {
   BSPLINE1(false) {

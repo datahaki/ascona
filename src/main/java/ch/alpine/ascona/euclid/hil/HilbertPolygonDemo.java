@@ -23,7 +23,7 @@ public class HilbertPolygonDemo extends ShowManipulate {
   @Override
   protected Show getShow() {
     Show show = new Show();
-    show.setCbb(CBB);
+    show.setCbbNonDegenerate(CBB);
     show.add(ListLinePlot.of(HilbertPolygon.of(n).multiply(Power.of(2.0, -n))));
     show.setAspectRatioOne();
     return show;
