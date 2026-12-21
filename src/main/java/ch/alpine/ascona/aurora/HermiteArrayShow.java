@@ -10,6 +10,7 @@ import ch.alpine.ascona.dat.GokartPosVel;
 import ch.alpine.ascony.dat.Se2PosVel;
 import ch.alpine.ascony.dat.Se2PosVelHz;
 import ch.alpine.ascony.dis.Se2Display;
+import ch.alpine.bridge.math.SI;
 import ch.alpine.extern.Integers;
 import ch.alpine.sophis.crv.d2.Curvature2D;
 import ch.alpine.sophis.math.Do;
@@ -27,14 +28,14 @@ import ch.alpine.tensor.col.ColorDataGradients;
 import ch.alpine.tensor.img.Raster;
 import ch.alpine.tensor.io.Export;
 import ch.alpine.tensor.nrm.Vector1Norm;
-import ch.alpine.tensor.qty.QuantityMagnitude;
+import ch.alpine.tensor.qty.Quantity;
 
 abstract class HermiteArrayShow {
   static final HomogeneousSpace HS_EXPONENTIAL = Se2CoveringGroup.INSTANCE;
   // private static final BiinvariantMean BIINVARIANT_MEAN = Se2CoveringBiinvariantMean.INSTANCE;
   static final Function<Scalar, ? extends Tensor> FUNCTION = ColorDataGradients.JET;
-  private static final int ROWS = 135 * 8;
-  private static final int COLS = 240 * 8;
+  private static final int ROWS = 135;
+  private static final int COLS = 240;
   // ---
   private final int levels;
   private final Tensor control = Tensors.empty();
@@ -50,8 +51,9 @@ abstract class HermiteArrayShow {
     Se2PosVel dataT = posVelHz.se2PosVel();
     Tensor data = dataT.getHermiteControlPoints(Se2Display.INSTANCE);
     data.set(new So2Lift(), Tensor.ALL, 0, 2);
-    Scalar rate = posVelHz.samplingRate();
-    delta = QuantityMagnitude.SI().in("s").apply(period);
+    Scalar rate = Quantity.of(50, "s^-1");
+    // IO.println("rate=" + rate);
+    delta = SI.SECONDS.unitConvert(period);
     int skip = Scalars.intValueExact(period.multiply(rate));
     for (int index = 0; index < data.length(); index += skip)
       control.append(data.get(index));

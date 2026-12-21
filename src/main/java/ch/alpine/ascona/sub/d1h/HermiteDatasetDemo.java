@@ -64,7 +64,6 @@ class HermiteDatasetDemo extends AbstractHermiteDatasetDemo {
   // _control = result;
   // }
 
-  @SuppressWarnings("unused")
   @Override
   public void render(GeometricLayer geometricLayer, Graphics2D graphics) {
     RenderQuality.setQuality(graphics);

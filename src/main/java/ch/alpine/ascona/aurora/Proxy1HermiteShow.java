@@ -34,10 +34,10 @@ class Proxy1HermiteShow extends ProxyHermiteShow {
   }
 
   static void main() throws IOException {
-    String name = "20190701T163225_01";
+    String name = "50Hz/20190701T163225_01.csv";
     // name = "20190701T170957_03";
     // name = "20190701T174152_03";
-    int levels = 3;
+    int levels = 1;
     ProxyHermiteShow proxyHermite = new Proxy1HermiteShow(name, levels);
     Path folder = HomeDirectory.Pictures.mk_dirs( //
         proxyHermite.getClass().getSimpleName(), String.format("p_%1d", levels));

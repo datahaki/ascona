@@ -35,7 +35,7 @@ class Hermite2ArrayShow extends HermiteArrayShow {
   static void main() throws IOException {
     int levels = 4;
     HermiteArrayShow hermiteArray = //
-        new Hermite2ArrayShow("20190701T163225_01", Quantity.of(Rational.of(1, 1), "s"), levels);
+        new Hermite2ArrayShow("50Hz/20190701T163225_01.csv", Quantity.of(1, "s"), levels);
     Path folder = HomeDirectory.Pictures.mk_dirs( //
         hermiteArray.getClass().getSimpleName(), String.format("cs_%1d", levels));
     Tensor matrix = hermiteArray.getMatrix();

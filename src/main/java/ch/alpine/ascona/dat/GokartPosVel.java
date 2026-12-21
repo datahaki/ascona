@@ -39,6 +39,9 @@ public enum GokartPosVel {
     return resourceMapper.list();
   }
 
+  /** @param key for instance "50Hz/20190604T115206_01.csv"
+   * @param limit
+   * @return */
   public Se2PosVelHz get(String key, int limit) {
     Tensor tensor = Tensor.of(resourceMapper.importTensor(key).stream().limit(limit));
     Scalar samplingRate = Quantity.of(Mean.ofVector(Differences.of(tensor.get(Tensor.ALL, 0))).reciprocal(), "Hz");

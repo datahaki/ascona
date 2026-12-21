@@ -39,34 +39,40 @@ abstract class ProxyHermiteShow {
   private final Tensor control;
   private final Scalar delta;
   private final Tensor matrix;
+  boolean errorHint = true;
 
-  /** @param name "20190701T163225_01"
+  /** @param name "50Hz/20190701T163225_01.csv"
    * @param levels 2 */
   protected ProxyHermiteShow(String name, int levels) {
     this.levels = levels;
+    IO.println(levels);
     Scalar rate = SI.PER_SECOND.equipWithUnit(50);
     int delta2 = 1;
     for (int level = 0; level < levels; ++level) {
       delta2 *= 2;
       rate = rate.multiply(Rational.HALF);
     }
-    delta = SI.SECONDS.quantityMagnitude(rate.reciprocal());
+    delta = SI.SECONDS.unitConvert(rate.reciprocal());
     System.out.println("delta=" + delta);
-    Se2PosVelHz posVelHz = GokartPosVel.INSTANCE.get(name, delta2 * 20 + 1);
+    int samples = 10;
+    Se2PosVelHz posVelHz = GokartPosVel.INSTANCE.get(name, delta2 * samples + 1);
     data = posVelHz.se2PosVel().getHermiteControlPoints(Se2Display.INSTANCE); // limit , delta2 * 20 + 1
     data.set(new So2Lift(), Tensor.ALL, 0, 2);
-    System.out.println(Dimensions.of(data));
+    System.out.println("data=" + Dimensions.of(data));
     control = Thinning.of(data, delta2);
-    System.out.println(Dimensions.of(control));
+    System.out.println("ctrl=" + Dimensions.of(control));
     matrix = compute(ROWS, COLS);
   }
 
   final Scalar process(HermiteSubdivision hermiteSubdivision) {
+    System.out.println("ctrl=" + Dimensions.of(control));
     TensorIteration tensorIteration = hermiteSubdivision.string(delta, control);
     Tensor refined = Do.of(control, tensorIteration::iterate, levels);
     // ASCONA ALG not a distance
-    if (refined.length() != data.length())
-      System.err.println("nonono");
+    if (refined.length() != data.length() && errorHint) {
+      System.err.println("nonono refined=" + refined.length());
+      errorHint = false;
+    }
     Scalar total = RealScalar.ZERO;
     for (int index = 0; index < refined.length(); ++index) {
       Tensor p = refined.get(index, 0);
