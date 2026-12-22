@@ -4,10 +4,10 @@ package ch.alpine.ascona.aurora;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Objects;
 import java.util.function.Function;
 
 import ch.alpine.ascona.dat.GokartPosVel;
-import ch.alpine.ascony.dat.Se2PosVel;
 import ch.alpine.ascony.dat.Se2PosVelHz;
 import ch.alpine.ascony.dis.Se2Display;
 import ch.alpine.bridge.math.SI;
@@ -19,16 +19,13 @@ import ch.alpine.sophis.ref.d1h.TensorIteration;
 import ch.alpine.sophus.hs.HomogeneousSpace;
 import ch.alpine.sophus.lie.se2.Se2CoveringGroup;
 import ch.alpine.sophus.lie.so2.So2Lift;
+import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
-import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.col.ColorDataGradients;
 import ch.alpine.tensor.img.Raster;
 import ch.alpine.tensor.io.Export;
-import ch.alpine.tensor.nrm.Vector1Norm;
-import ch.alpine.tensor.qty.Quantity;
 
 abstract class HermiteArrayShow {
   static final HomogeneousSpace HS_EXPONENTIAL = Se2CoveringGroup.INSTANCE;
@@ -38,29 +35,25 @@ abstract class HermiteArrayShow {
   private static final int COLS = 240;
   // ---
   private final int levels;
-  private final Tensor control = Tensors.empty();
+  private final Tensor control;
   private final Scalar delta;
-  private final Tensor matrix;
+  private Tensor matrix = null;
 
   /** @param name "20190701T163225_01"
    * @param period 1/2[s]
    * @param levels 4 */
-  protected HermiteArrayShow(String name, Scalar period, int levels) {
+  // TODO several concepts arg: period, levels, limit ! reduce !
+  protected HermiteArrayShow(String name, int levels, int limit) {
     this.levels = Integers.requirePositive(levels);
-    Se2PosVelHz posVelHz = GokartPosVel.INSTANCE.get(name, 1000);
-    Se2PosVel dataT = posVelHz.se2PosVel();
-    Tensor data = dataT.getHermiteControlPoints(Se2Display.INSTANCE);
-    data.set(new So2Lift(), Tensor.ALL, 0, 2);
-    Scalar rate = Quantity.of(50, "s^-1");
-    // IO.println("rate=" + rate);
+    int stride = 1 << levels;
+    Scalar period = SI.SECONDS.equipWithUnit(Rational.of(stride, 50));
+    Se2PosVelHz posVelHz = GokartPosVel.INSTANCE.get(name, stride, limit);
+    control = posVelHz.se2PosVel().getHermiteControlPoints(Se2Display.INSTANCE);
+    control.set(new So2Lift(), Tensor.ALL, 0, 2);
     delta = SI.SECONDS.unitConvert(period);
-    int skip = Scalars.intValueExact(period.multiply(rate));
-    for (int index = 0; index < data.length(); index += skip)
-      control.append(data.get(index));
-    matrix = compute(ROWS, COLS);
   }
 
-  final Scalar process(HermiteSubdivision hermiteSubdivision) {
+  final Tensor process(HermiteSubdivision hermiteSubdivision) {
     TensorIteration tensorIteration = hermiteSubdivision.string(delta, control);
     Tensor refined = Do.of(tensorIteration::iterate, levels);
     Tensor vector = Curvature2D.INSTANCE.string(TensorMap.of(point -> point.get(0).extract(0, 2), refined));
@@ -68,10 +61,12 @@ abstract class HermiteArrayShow {
     // return Log.FUNCTION.apply(Norm._1.ofVector(vector).add(RealScalar.ONE));
     // Tensor vector = Flatten.of(Differences.of(Tensor.of(refined.stream().map(point -> point.get(1)))));
     // return Norm._1.ofVector(Differences.of(vector));
-    return Vector1Norm.of(vector);
+    return vector;
   }
 
   final Tensor getMatrix() {
+    if (Objects.isNull(matrix))
+      matrix = compute(ROWS, COLS);
     return matrix;
   }
 

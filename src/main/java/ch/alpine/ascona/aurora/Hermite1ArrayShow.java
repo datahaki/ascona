@@ -14,8 +14,9 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Subdivide;
 import ch.alpine.tensor.api.ScalarBinaryOperator;
+import ch.alpine.tensor.api.TensorScalarFunction;
+import ch.alpine.tensor.nrm.Vector1Norm;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
-import ch.alpine.tensor.qty.Quantity;
 import ch.alpine.tensor.sca.Clips;
 import ch.alpine.tensor.sca.N;
 import ch.alpine.tensor.sca.exp.Log;
@@ -24,29 +25,31 @@ class Hermite1ArrayShow extends HermiteArrayShow implements ScalarBinaryOperator
   public static final CoordinateBoundingBox CBB = CoordinateBoundingBox.of( //
       Clips.interval(Rational.of(-2, 1), Rational.of(+5, 2)), //
       Clips.interval(Rational.of(-3, 4), Rational.of(-1, 6)));
+  final TensorScalarFunction tsf;
 
-  public Hermite1ArrayShow(String name, Scalar period, int levels) {
-    super(name, period, levels);
+  public Hermite1ArrayShow(String name, int levels, int limit, TensorScalarFunction tsf) {
+    super(name, levels, limit);
+    this.tsf = tsf;
   }
 
   @Override
   public Scalar apply(Scalar mu, Scalar lambda) {
-    return process(Hermite1Subdivisions.of(HS_EXPONENTIAL, new HermiteLoConfig(lambda, mu)));
+    Tensor vector = process(Hermite1Subdivisions.of(HS_EXPONENTIAL, new HermiteLoConfig(lambda, mu)));
+    return tsf.apply(vector);
   }
 
   @Override // from HermiteArray
   Tensor compute(int rows, int cols) {
-    Tensor lambda = Subdivide.of(Rational.of(-3, 4), Rational.of(-1, 6), rows - 1).maps(N.DOUBLE);
-    Tensor mu = Subdivide.of(Rational.of(-2, 1), Rational.of(+5, 2), cols - 1).maps(N.DOUBLE);
+    Tensor lambda = Subdivide.increasing(CBB.clip(1), rows - 1).maps(N.DOUBLE);
+    Tensor mu = Subdivide.increasing(CBB.clip(0), cols - 1).maps(N.DOUBLE);
     return Parallelize.matrix((i, j) -> apply(mu.Get(j), lambda.Get(i)), rows, cols);
-    // return Parallelize.matrix((i, j) -> lambda.Get(i), rows, cols);
   }
 
   static void main() throws IOException {
     String name = "50Hz/20190701T163225_01.csv";
     int levels = 4;
     HermiteArrayShow hermiteArray = //
-        new Hermite1ArrayShow(name, Quantity.of(1, "s"), levels);
+        new Hermite1ArrayShow(name, levels, 1000, Vector1Norm::of);
     Path folder = HomeDirectory.Pictures.mk_dirs( //
         hermiteArray.getClass().getSimpleName(), String.format("xtb3_%1d", levels));
     Tensor matrix = hermiteArray.getMatrix();

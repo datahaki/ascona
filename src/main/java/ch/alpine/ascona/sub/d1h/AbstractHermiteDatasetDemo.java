@@ -22,7 +22,9 @@ abstract class AbstractHermiteDatasetDemo extends ManifoldDisplayDemo {
   @ReflectionMarker
   static class Param {
     @FieldSelectionArray({ "1", "2", "5", "10", "25", "50" })
-    public Integer skips = 5;
+    public Integer stride = 5;
+    @FieldSelectionArray({ "100", "250", "500", "1000", "2000", "5000" })
+    public Integer limit = 1000;
   }
 
   private final GokartPosVelParam gokartPosVelParam;
@@ -41,13 +43,13 @@ abstract class AbstractHermiteDatasetDemo extends ManifoldDisplayDemo {
 
   private final void updateState() {
     // IO.println("update state");
-    posVelHz = gokartPosVelParam.getPosVelHz();
+    posVelHz = gokartPosVelParam.getPosVelHz(param.stride, param.limit);
     Se2PosVel posVelSequence = posVelHz.se2PosVel();
-    _control = Thinning.of(posVelSequence.getHermiteControlPoints(manifoldDisplay()), param.skips);
+    _control = Thinning.of(posVelSequence.getHermiteControlPoints(manifoldDisplay()), param.stride);
   }
 
   protected final Scalar getDelta() {
-    return UnitSystem.SI().apply(RealScalar.of(param.skips).divide(posVelHz.samplingRate()));
+    return UnitSystem.SI().apply(RealScalar.of(param.stride).divide(posVelHz.samplingRate()));
   }
 
   @Override

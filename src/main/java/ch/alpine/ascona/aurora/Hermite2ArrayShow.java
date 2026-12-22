@@ -13,16 +13,17 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Subdivide;
-import ch.alpine.tensor.qty.Quantity;
+import ch.alpine.tensor.nrm.Vector1Norm;
 import ch.alpine.tensor.sca.exp.Log;
 
 class Hermite2ArrayShow extends HermiteArrayShow {
-  public Hermite2ArrayShow(String name, Scalar period, int levels) {
-    super(name, period, levels);
+  public Hermite2ArrayShow(String name, int levels, int limit) {
+    super(name, levels, limit);
   }
 
   private Scalar h2(Scalar lambda, Scalar mu) {
-    return process(Hermite2Subdivisions.of(HS_EXPONENTIAL, new HermiteLoConfig(lambda, mu)));
+    Tensor vector = process(Hermite2Subdivisions.of(HS_EXPONENTIAL, new HermiteLoConfig(lambda, mu)));
+    return Vector1Norm.of(vector);
   }
 
   @Override // from HermiteArray
@@ -35,7 +36,7 @@ class Hermite2ArrayShow extends HermiteArrayShow {
   static void main() throws IOException {
     int levels = 4;
     HermiteArrayShow hermiteArray = //
-        new Hermite2ArrayShow("50Hz/20190701T163225_01.csv", Quantity.of(1, "s"), levels);
+        new Hermite2ArrayShow("50Hz/20190701T163225_01.csv", levels, 1000);
     Path folder = HomeDirectory.Pictures.mk_dirs( //
         hermiteArray.getClass().getSimpleName(), String.format("cs_%1d", levels));
     Tensor matrix = hermiteArray.getMatrix();
