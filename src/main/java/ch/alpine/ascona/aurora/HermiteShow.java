@@ -29,8 +29,9 @@ import ch.alpine.tensor.sca.exp.Log;
 class HermiteShow extends ShowManipulate {
   public HermiteArrays hermiteArrays = HermiteArrays.H1;
   public final GokartPosVelParam gokartPosVelParam = new GokartPosVelParam();
-  public Integer levels = 4;
-  public Integer limit = 1000;
+  public Integer levels = 6;
+  public Integer limit = 10;
+  public Integer subdiv = 4;
   public TSFs tsfs = TSFs.VECTOR_1_NORM;
   public Boolean useLog = false;
   public ColorDataGradients cdg = ColorDataGradients.ALPINE;
@@ -44,14 +45,14 @@ class HermiteShow extends ShowManipulate {
   @Override
   protected Show getShow() {
     HermiteRefine hermiteRefine = //
-        new HermiteRefine(hermiteArrays, gokartPosVelParam.string, levels, limit);
+        new HermiteRefine(hermiteArrays, gokartPosVelParam.string, levels, limit, subdiv);
     CoordinateBoundingBox cbb = hermiteArrays.cbb();
     ScalarBinaryOperator pre = (p1, p2) -> tsfs.curvature(hermiteRefine.result(p1, p2));
     ScalarBinaryOperator sbo = useLog //
         ? (p1, p2) -> Log.FUNCTION.apply(pre.apply(p1, p2))
         : pre;
     DensityPlot densityPlot = DensityPlot.of(sbo, cbb, cdg);
-    densityPlot.setPlotPoints(4);
+    densityPlot.setPlotPoints(10);
     densityPlot.setRenderTimeTarget(renderTimeGoal);
     Show show = new Show();
     show.add(densityPlot);

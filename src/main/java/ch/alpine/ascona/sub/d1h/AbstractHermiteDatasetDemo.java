@@ -8,7 +8,6 @@ import ch.alpine.ascona.ref.GokartPosVelParam;
 import ch.alpine.ascony.dat.Se2PosVel;
 import ch.alpine.ascony.dat.Se2PosVelHz;
 import ch.alpine.ascony.dis.ManifoldDisplays;
-import ch.alpine.ascony.msh.Thinning;
 import ch.alpine.ascony.win.ManifoldDisplayDemo;
 import ch.alpine.bridge.ref.ann.FieldSelectionArray;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
@@ -45,7 +44,7 @@ abstract class AbstractHermiteDatasetDemo extends ManifoldDisplayDemo {
     // IO.println("update state");
     posVelHz = gokartPosVelParam.getPosVelHz(param.stride, param.limit);
     Se2PosVel posVelSequence = posVelHz.se2PosVel();
-    _control = Thinning.of(posVelSequence.getHermiteControlPoints(manifoldDisplay()), param.stride);
+    _control = posVelSequence.getHermiteControlPoints(manifoldDisplay());
   }
 
   protected final Scalar getDelta() {

@@ -38,7 +38,7 @@ enum HermiteArrays {
     @Override
     CoordinateBoundingBox cbb() {
       return CoordinateBoundingBox.of( //
-          Clips.interval(Rational.of(-2, 1), Rational.of(+3, 1)), //
+          Clips.interval(Rational.of(-2, 1), Rational.of(+0, 1)), //
           Clips.interval(Rational.of(-1, 1), Rational.of(+2, 1)));
     }
   },

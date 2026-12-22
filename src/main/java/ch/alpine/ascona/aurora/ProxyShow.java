@@ -31,6 +31,7 @@ class ProxyShow extends ShowManipulate {
   public final GokartPosVelParam gokartPosVelParam = new GokartPosVelParam();
   public Integer levels = 4;
   public Integer limit = 1000;
+  public Integer subdiv = 2;
   public TSFs tsfs = TSFs.VECTOR_1_NORM;
   public Boolean useLog = false;
   public ColorDataGradients cdg = ColorDataGradients.ALPINE;
@@ -44,7 +45,7 @@ class ProxyShow extends ShowManipulate {
   @Override
   protected Show getShow() {
     HermiteRefine hermiteRefine = //
-        new HermiteRefine(hermiteArrays, gokartPosVelParam.string, levels, limit);
+        new HermiteRefine(hermiteArrays, gokartPosVelParam.string, levels, limit, subdiv);
     CoordinateBoundingBox cbb = hermiteArrays.cbb();
     ScalarBinaryOperator pre = (p1, p2) -> tsfs.normonly(hermiteRefine.deltas(p1, p2));
     ScalarBinaryOperator sbo = useLog //

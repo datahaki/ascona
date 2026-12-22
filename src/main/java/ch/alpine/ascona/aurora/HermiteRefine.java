@@ -14,18 +14,23 @@ import ch.alpine.tensor.Tensor;
 
 final class HermiteRefine {
   private final HermiteArrays hermiteArrays;
-  private final int levels;
+  private final int subdiv;
   private final Tensor origina;
   private final Tensor control;
   private final Scalar period;
 
-  protected HermiteRefine(HermiteArrays hermiteArrays, String name, int levels, int limit) {
+  protected HermiteRefine(HermiteArrays hermiteArrays, String name, int levels, int limit, int subdiv) {
     this.hermiteArrays = hermiteArrays;
-    this.levels = Integers.requirePositive(levels);
+    Integers.requirePositive(levels);
+    this.subdiv = Integers.requirePositiveOrZero(subdiv);
     int stride = 1 << levels;
     control = GokartPosVel.INSTANCE.get(name, stride, limit).se2PosVel().points();
     int efflen = control.length();
-    origina = GokartPosVel.INSTANCE.get(name, 1, (efflen - 1) * stride + 1).se2PosVel().points();
+    int effstr = 1 << subdiv;
+    int length = hermiteArrays.equals(HermiteArrays.H2) //
+        ? (efflen - 1) * effstr // FIXME
+        : (efflen - 1) * effstr + 1;
+    origina = GokartPosVel.INSTANCE.get(name, 1, length).se2PosVel().points();
     control.set(new So2Lift(), Tensor.ALL, 0, 2);
     period = SI.SECONDS.equipWithUnit(Rational.of(stride, 50)); // 50 Hz is full resolution
   }
@@ -33,13 +38,12 @@ final class HermiteRefine {
   Tensor result(Scalar p1, Scalar p2) {
     HermiteSubdivision hermiteSubdivision = hermiteArrays.hermiteSubdivision(p1, p2);
     TensorIteration tensorIteration = hermiteSubdivision.string(period, control);
-    Tensor refined = Do.of(tensorIteration::iterate, levels);
-    Integers.requireEquals(refined.length(), origina.length());
+    Tensor refined = Do.of(tensorIteration::iterate, subdiv);
+    // Integers.requireEquals(refined.length(), origina.length());
     return refined;
   }
-  
+
   Tensor deltas(Scalar p1, Scalar p2) {
     return result(p1, p2).subtract(origina);
   }
-
 }
