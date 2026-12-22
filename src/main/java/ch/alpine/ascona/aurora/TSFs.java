@@ -1,6 +1,11 @@
+// code by jph
 package ch.alpine.ascona.aurora;
 
+import ch.alpine.sophis.crv.d2.Curvature2D;
 import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
+import ch.alpine.tensor.alg.Flatten;
 import ch.alpine.tensor.api.TensorScalarFunction;
 import ch.alpine.tensor.nrm.Vector1Norm;
 import ch.alpine.tensor.nrm.Vector2Norm;
@@ -18,9 +23,19 @@ enum TSFs {
   //
   ;
 
-  final TensorScalarFunction tsf;
+  private final TensorScalarFunction tsf;
 
   TSFs(TensorScalarFunction tsf) {
     this.tsf = tsf;
+  }
+
+  public Scalar curvature(Tensor refined) {
+    Tensor xys = TensorMap.of(point -> point.get(0).extract(0, 2), refined);
+    return tsf.apply(Curvature2D.INSTANCE.string(xys));
+  }
+
+  public Scalar normonly(Tensor refined) {
+    Tensor xys = TensorMap.of(point -> point.get(0).extract(0, 2), refined);
+    return tsf.apply(Flatten.of(xys));
   }
 }
