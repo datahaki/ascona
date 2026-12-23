@@ -25,6 +25,7 @@ import ch.alpine.bridge.fig.plt.ListLinePlot;
 import ch.alpine.bridge.fig.plt.Spectrogram;
 import ch.alpine.bridge.gfx.GeometricLayer;
 import ch.alpine.bridge.ref.ann.FieldClip;
+import ch.alpine.bridge.ref.ann.FieldSelectionArray;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.sophus.api.GeodesicSpace;
 import ch.alpine.sophus.lie.LieDifferences;
@@ -49,6 +50,8 @@ abstract class AbstractSpectrogramDemo extends ManifoldDisplayDemo {
 
   @ReflectionMarker
   static class SpecParam {
+    @FieldSelectionArray({ "100", "250", "500", "1000", "2000", "5000" })
+    public Integer limit = 1000;
     public Boolean diff = true;
     public Boolean spec = true;
     public Boolean data = true;
@@ -123,7 +126,7 @@ abstract class AbstractSpectrogramDemo extends ManifoldDisplayDemo {
   }
 
   protected final void updateState() {
-    posHz = gokartPosParam.getPosHz();
+    posHz = gokartPosParam.getPosHz(1, specParam.limit);
   }
 
   // @Override

@@ -40,7 +40,7 @@ class GokartPosTest {
   @ParameterizedTest
   @MethodSource("list")
   void testImport(String key) {
-    Se2PosHz posHz = GokartPos.INSTANCE.get(key, 1_000_000);
+    Se2PosHz posHz = GokartPos.INSTANCE.get(key, 1, 1_000_000);
     Se2Pos tensor = posHz.se2Pos();
     ArrayQ.require(tensor.points_se2());
     Scalar scalar = posHz.samplingRate();
@@ -52,7 +52,7 @@ class GokartPosTest {
   @Test
   void testSimple() {
     List<String> lines = GokartPos.INSTANCE.keys();
-    Se2PosHz posHz = GokartPos.INSTANCE.get(lines.getFirst(), 250); // limit , 250
+    Se2PosHz posHz = GokartPos.INSTANCE.get(lines.getFirst(), 1, 250); // limit , 250
     Se2Pos control = posHz.se2Pos();
     ManifoldDisplay manifoldDisplay = Se2Display.INSTANCE;
     HomogeneousSpace homogeneousSpace = manifoldDisplay.homogeneousSpace();

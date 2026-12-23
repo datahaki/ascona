@@ -31,7 +31,7 @@ class MinTriangleAreaSquaredDemo extends EuclideanPlaneDemo {
 
   @Override
   public ControlPointType controlPointType() {
-    return ControlPointType.SCATTERED;
+    return ControlPointType.CURVYCURV;
   }
 
   @Override // from RenderInterface

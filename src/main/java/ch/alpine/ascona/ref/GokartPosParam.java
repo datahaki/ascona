@@ -5,7 +5,6 @@ import java.util.List;
 
 import ch.alpine.ascona.dat.GokartPos;
 import ch.alpine.ascony.dat.Se2PosHz;
-import ch.alpine.bridge.ref.ann.FieldSelectionArray;
 import ch.alpine.bridge.ref.ann.FieldSelectionCallback;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 
@@ -18,15 +17,13 @@ public final class GokartPosParam {
 
   @FieldSelectionCallback("keys")
   public String string;
-  @FieldSelectionArray({ "100", "250", "500", "1000", "2000", "5000" })
-  public Integer limit = 1000;
 
   public GokartPosParam() {
     String name = "tpq/20Hz/20180827T170643_5.csv";
     string = keys().contains(name) ? name : keys().getFirst();
   }
 
-  public Se2PosHz getPosHz() {
-    return GokartPos.INSTANCE.get(string, limit);
+  public Se2PosHz getPosHz(int stride, int limit) {
+    return GokartPos.INSTANCE.get(string, stride, limit);
   }
 }

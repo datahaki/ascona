@@ -49,6 +49,8 @@ class CurveDecimationDemo extends ManifoldDisplayDemo {
 
   @ReflectionMarker
   static class Param { // for data pre-processing
+    @FieldSelectionArray({ "100", "250", "500", "1000", "2000", "5000" })
+    public Integer limit = 1000;
     public WindowFunctions windowFunctions = WindowFunctions.GAUSSIAN;
     @FieldSelectionArray({ "0", "1", "2", "3", "5" })
     public Integer width = 2;
@@ -91,7 +93,7 @@ class CurveDecimationDemo extends ManifoldDisplayDemo {
   protected void updateState() {
     ManifoldDisplay manifoldDisplay = manifoldDisplay();
     HomogeneousSpace homogeneousSpace = manifoldDisplay.homogeneousSpace();
-    Se2Pos controlPointsSe2 = gokartPosParam.getPosHz().se2Pos();
+    Se2Pos controlPointsSe2 = gokartPosParam.getPosHz(1, param.limit).se2Pos();
     control = param.filter(homogeneousSpace).apply(controlPointsSe2.getGeodesicControlPoints(manifoldDisplay));
   }
 
