@@ -3,7 +3,6 @@ package ch.alpine.ascona.dat;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.util.concurrent.ThreadLocalRandom;
 import java.util.stream.Stream;
 
 import org.junit.jupiter.api.RepeatedTest;
@@ -39,8 +38,7 @@ class GokartPosVelTest {
   @ParameterizedTest
   @MethodSource("list")
   void testImport(String key) {
-    int limit = ThreadLocalRandom.current().nextInt(2000);
-    Se2PosVelHz posHz = GokartPosVel.INSTANCE.get(key, limit);
+    Se2PosVelHz posHz = GokartPosVel.INSTANCE.get(key, 100_000);
     Tensor tensor = posHz.se2PosVel().getHermiteControlPoints(Se2Display.INSTANCE);
     ArrayQ.require(tensor);
     Scalar scalar = posHz.samplingRate();
