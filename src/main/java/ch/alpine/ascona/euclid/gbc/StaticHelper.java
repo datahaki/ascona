@@ -21,9 +21,10 @@ enum StaticHelper {
 
   public static Tensor domain(Tensor ctrlPointsSe2) {
     Tensor support = ctrlPointsSe2.get(Tensor.ALL, 0).maps(N.DOUBLE);
+    // TODO code exists also in R1BarycentricCoordinateDemo
     Tensor subdiv = Subdivide.of( //
-        support.stream().reduce(Min::of).orElseThrow().add(MARGIN.negate()), //
-        support.stream().reduce(Max::of).orElseThrow().add(MARGIN), 100).maps(N.DOUBLE);
+        Min.of(support).add(MARGIN.negate()), //
+        Max.of(support).add(MARGIN), 100).maps(N.DOUBLE);
     Tensor predom = Join.of(subdiv, support);
     return Tensor.of(predom.stream().distinct().sorted());
   }

@@ -32,6 +32,7 @@ class HermiteShow extends ShowManipulate {
   public Integer levels = 6;
   public Integer limit = 10;
   public Integer subdiv = 4;
+  public Boolean proxy = false;
   public TSFs tsfs = TSFs.VECTOR_1_NORM;
   public Boolean useLog = false;
   public ColorDataGradients cdg = ColorDataGradients.ALPINE;
@@ -47,7 +48,9 @@ class HermiteShow extends ShowManipulate {
     HermiteRefine hermiteRefine = //
         new HermiteRefine(hermiteArrays, gokartPosVelParam.string, levels, limit, subdiv);
     CoordinateBoundingBox cbb = hermiteArrays.cbb();
-    ScalarBinaryOperator pre = (p1, p2) -> tsfs.curvature(hermiteRefine.result(p1, p2));
+    ScalarBinaryOperator pre = proxy //
+        ? (p1, p2) -> tsfs.normonly(hermiteRefine.deltas(p1, p2))
+        : (p1, p2) -> tsfs.curvature(hermiteRefine.result(p1, p2));
     ScalarBinaryOperator sbo = useLog //
         ? (p1, p2) -> Log.FUNCTION.apply(pre.apply(p1, p2))
         : pre;

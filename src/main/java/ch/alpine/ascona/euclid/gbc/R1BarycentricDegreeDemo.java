@@ -60,9 +60,10 @@ class R1BarycentricDegreeDemo extends ControlPointsDemo {
   private static final Scalar MARGIN = RealScalar.TWO;
 
   static Tensor domain(Tensor support) {
+    // TODO code exists also in R1BarycentricCoordinateDemo
     return Subdivide.of( //
-        support.stream().reduce(Min::of).orElseThrow().add(MARGIN.negate()), //
-        support.stream().reduce(Max::of).orElseThrow().add(MARGIN), 128).maps(N.DOUBLE);
+        Min.of(support).add(MARGIN.negate()), //
+        Max.of(support).add(MARGIN), 128).maps(N.DOUBLE);
   }
 
   @Override

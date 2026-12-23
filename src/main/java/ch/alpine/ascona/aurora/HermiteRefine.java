@@ -12,14 +12,14 @@ import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 
-final class HermiteRefine {
+class HermiteRefine {
   private final HermiteArrays hermiteArrays;
   private final int subdiv;
   private final Tensor origina;
   private final Tensor control;
   private final Scalar period;
 
-  protected HermiteRefine(HermiteArrays hermiteArrays, String name, int levels, int limit, int subdiv) {
+  public HermiteRefine(HermiteArrays hermiteArrays, String name, int levels, int limit, int subdiv) {
     this.hermiteArrays = hermiteArrays;
     Integers.requirePositive(levels);
     this.subdiv = Integers.requirePositiveOrZero(subdiv);
