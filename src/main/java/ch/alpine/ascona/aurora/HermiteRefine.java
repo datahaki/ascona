@@ -28,8 +28,8 @@ class HermiteRefine {
     int efflen = control.length();
     int effstr = 1 << subdiv;
     int length = hermiteArrays.equals(HermiteArrays.H2) //
-        ? (efflen - 1) * effstr // FIXME
-        : (efflen - 1) * effstr + 1;
+        ? (efflen - 2) * effstr + 2 // 2^n (L - 2) + 2
+        : (efflen - 1) * effstr + 1; // 2^n (L - 1) + 1
     origina = GokartPosVel.INSTANCE.get(name, 1, length).se2PosVel().points();
     control.set(new So2Lift(), Tensor.ALL, 0, 2);
     period = SI.SECONDS.equipWithUnit(Rational.of(stride, 50)); // 50 Hz is full resolution
@@ -39,7 +39,7 @@ class HermiteRefine {
     HermiteSubdivision hermiteSubdivision = hermiteArrays.hermiteSubdivision(p1, p2);
     TensorIteration tensorIteration = hermiteSubdivision.string(period, control);
     Tensor refined = Do.of(tensorIteration::iterate, subdiv);
-    // Integers.requireEquals(refined.length(), origina.length());
+    Integers.requireEquals(refined.length(), origina.length());
     return refined;
   }
 

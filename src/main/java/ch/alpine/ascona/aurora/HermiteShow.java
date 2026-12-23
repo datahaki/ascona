@@ -2,7 +2,7 @@
 package ch.alpine.ascona.aurora;
 
 import java.awt.image.BufferedImage;
-import java.io.IOException;
+import java.util.concurrent.CancellationException;
 
 import javax.imageio.ImageIO;
 
@@ -61,21 +61,32 @@ class HermiteShow extends ShowManipulate {
     show.add(densityPlot);
     if (maxFit)
       show.setAspectRatioMaxFit();
-    if (snapshot.getAndClear()) {
-      IO.println("computing image");
-      Meshgrid meshgrid = new Meshgrid(hermiteArrays.cbb(), width, height);
-      Tensor image = meshgrid.image(true, sbo);
-      if (transpose)
-        image = Transpose.of(image);
-      BufferedImage bufferedImage = ImageFormat.of(Rescale.of(image).maps(cdg));
-      try {
-        ImageIO.write(bufferedImage, "png", HomeDirectory.Pictures.resolve(hermiteArrays + "_" + System.nanoTime() + ".png").toFile());
-      } catch (IOException e) {
-        e.printStackTrace();
-      }
-      IO.println("exported");
-    }
+    if (snapshot.getAndClear())
+      computeImage(sbo);
     return show;
+  }
+
+  void computeImage(ScalarBinaryOperator sbo) {
+    new Thread(new Runnable() {
+      @Override
+      public void run() {
+        IO.println("computing image");
+        Meshgrid meshgrid = new Meshgrid(hermiteArrays.cbb(), width, height);
+        Tensor image = meshgrid.image(true, sbo);
+        if (transpose)
+          image = Transpose.of(image);
+        BufferedImage bufferedImage = ImageFormat.of(Rescale.of(image).maps(cdg));
+        try {
+          ImageIO.write(bufferedImage, "png", HomeDirectory.Pictures.resolve(hermiteArrays + "_" + System.nanoTime() + ".png").toFile());
+          IO.println("stored image");
+        } catch (CancellationException ignored) {
+          // Request was cancelled before completion.
+        } catch (Exception exception) {
+          // append("[Error: " + exception.getMessage() + "]\n", base);
+          exception.printStackTrace();
+        }
+      }
+    }).start();
   }
 
   static void main() {
