@@ -141,7 +141,7 @@ class MaAveragingDemo extends ControlPointsDemo {
         // ---
         return matrix;
       } catch (Exception exception) {
-        System.out.println(exception);
+        IO.println(exception);
         exception.printStackTrace();
       }
     return null;

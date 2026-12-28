@@ -92,7 +92,7 @@ class CheckerBoardDemo extends ControlPointsDemo { // FIXME SPIN
   }
 
   public void actionPerformed(ActionEvent actionEvent) {
-    System.out.println("export");
+    IO.println("export");
     if (param1.freeze) {
       // Tensor sequence = getGeodesicControlPoints();
       // LeversRender leversRender = LeversRender.of( //
@@ -101,7 +101,7 @@ class CheckerBoardDemo extends ControlPointsDemo { // FIXME SPIN
       // Path folder = HomeDirectory.Pictures.mk_dirs(CheckerBoardDemo.class.getSimpleName());
       for (LogWeighting logWeighting : PolygonCoordinates.list())
         try {
-          System.out.println(logWeighting);
+          IO.println(logWeighting);
           // TensorScalarFunction tensorUnaryOperator = function(sequence, reference.multiply( //
           // DoubleScalar.of(param1.factor)));
           // ManifoldDisplay manifoldDisplay = manifoldDisplay();
@@ -125,7 +125,7 @@ class CheckerBoardDemo extends ControlPointsDemo { // FIXME SPIN
   // @Override
   protected void recompute() {
     if (param1.freeze) {
-      System.out.println("compute");
+      IO.println("compute");
       Tensor sequence = getGeodesicControlPoints();
       ManifoldDisplay manifoldDisplay = manifoldDisplay();
       TensorScalarFunction tsf = function(sequence, reference.multiply(DoubleScalar.of(param1.factor)));

@@ -85,7 +85,7 @@ class HermiteSubdivisionsTest {
     }
     control = control.unmodifiable();
     for (HermiteSubdivisions hermiteSubdivisions : HermiteSubdivisions.values()) {
-      // System.out.println(hermiteSubdivisions);
+      // IO.println(hermiteSubdivisions);
       HermiteSubdivision hermiteSubdivision = hermiteSubdivisions.supply( //
           Se2Group.INSTANCE
       // , //

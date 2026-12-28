@@ -19,6 +19,7 @@ import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.sophis.dv.Biinvariants;
 import ch.alpine.sophis.dv.Sedarim;
 import ch.alpine.sophus.api.Manifold;
+import ch.alpine.sophus.bm.OptionalBiinvariantMean;
 import ch.alpine.sophus.hs.HomogeneousSpace;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Tensor;
@@ -74,7 +75,7 @@ class ThreePointBarycenterDemo extends ControlPointsDemo {
         Tensor weights = sedarim.sunder(origin);
         leversRender.renderWeights(weights);
         HomogeneousSpace homogeneousSpace = manifoldDisplay.homogeneousSpace();
-        Optional<Tensor> optionalMean = homogeneousSpace.biinvariantMean().optional(sequence, weights);
+        Optional<Tensor> optionalMean = new OptionalBiinvariantMean(homogeneousSpace.biinvariantMean()).attempt(sequence, weights);
         if (optionalMean.isPresent()) {
           Tensor mean = optionalMean.orElseThrow();
           manifoldDisplay.showPoints(ColorPairs.MARKER, RealScalar.of(1.2), Tensors.of(mean)) //

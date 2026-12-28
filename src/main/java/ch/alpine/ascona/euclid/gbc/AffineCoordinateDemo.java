@@ -76,7 +76,7 @@ class AffineCoordinateDemo extends EuclideanPlaneDemo {
         Tensor lhs = TensorMap.of(AffineAppend.M1, levers);
         Tensor rhs = weights;
         Tensor sol = LeastSquares.of(lhs, rhs);
-        // System.out.println(sol.map(Chop._12));
+        // IO.println(sol.map(Chop._12));
         Tensor dir = sol.extract(0, 2);
         graphics.setColor(Color.RED);
         graphics.draw(geometricLayer.toLine2D(dir));

@@ -33,6 +33,7 @@ import ch.alpine.sophis.fit.HsWeiszfeldMethod;
 import ch.alpine.sophis.fit.SpatialMedian;
 import ch.alpine.sophis.var.InversePowerVariogram;
 import ch.alpine.sophus.bm.MeanDefect;
+import ch.alpine.sophus.bm.OptionalBiinvariantMean;
 import ch.alpine.sophus.bm.ReducingMeanEstimate;
 import ch.alpine.sophus.hs.HomogeneousSpace;
 import ch.alpine.sophus.hs.s.SnPhongMean;
@@ -102,7 +103,7 @@ class BiinvariantMeanDemo extends ControlPointsDemo {
     ManifoldDisplay manifoldDisplay = manifoldDisplay();
     HomogeneousSpace homogeneousSpace = manifoldDisplay.homogeneousSpace();
     Tensor mean_approximation = new ReducingMeanEstimate(homogeneousSpace).estimate(sequence, weights);
-    Optional<Tensor> optional = homogeneousSpace.biinvariantMean().optional(sequence, weights);
+    Optional<Tensor> optional = new OptionalBiinvariantMean(homogeneousSpace.biinvariantMean()).attempt(sequence, weights);
     if (optional.isEmpty()) {
       graphics.setColor(Color.RED);
       graphics.drawString("mean does not exist", 0, 30);

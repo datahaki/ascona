@@ -24,6 +24,7 @@ import ch.alpine.sophis.itp.BarycentricRationalInterpolation;
 import ch.alpine.sophis.var.InversePowerVariogram;
 import ch.alpine.sophis.win.KnotSpacing;
 import ch.alpine.sophus.api.TensorMetric;
+import ch.alpine.sophus.bm.OptionalBiinvariantMean;
 import ch.alpine.sophus.hs.HomogeneousSpace;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
@@ -91,13 +92,13 @@ class BarycentricRationalInterpolationDemo extends ControlPointsDemo {
           : BarycentricMetricInterpolation.of(knots, InversePowerVariogram.of(2)));
       {
         Tensor curve1 = Tensor.of(basis2.stream() //
-            .flatMap(weights -> homogeneousSpace.biinvariantMean().optional(control, weights).stream()));
+            .flatMap(weights -> new OptionalBiinvariantMean(homogeneousSpace.biinvariantMean()).attempt(control, weights).stream()));
         new PathRender(ColorStroke.SECONDARY_CURVE, TensorMap.of(manifoldDisplay.point2xy(), curve1), false).render(geometricLayer, graphics);
       }
       Tensor basis1 = domain.maps(BarycentricRationalInterpolation.of(knots, param.degree));
       {
         Tensor curve2 = Tensor.of(basis1.stream() //
-            .flatMap(weights -> homogeneousSpace.biinvariantMean().optional(control, weights).stream()));
+            .flatMap(weights -> new OptionalBiinvariantMean(homogeneousSpace.biinvariantMean()).attempt(control, weights).stream()));
         new PathRender(ColorStroke.CURVE, TensorMap.of(manifoldDisplay.point2xy(), curve2), false) //
             .render(geometricLayer, graphics);
       }

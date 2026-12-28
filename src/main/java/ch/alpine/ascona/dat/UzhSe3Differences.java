@@ -26,24 +26,24 @@ enum UzhSe3Differences {
     Path path = HomeDirectory.Ephemeral.mk_dirs(UzhSe3Differences.class.getSimpleName());
     Path uzh3 = Path.of("/media/datahaki/media/resource/uzh/groundtruth", "outdoor_forward_5_davis.txt");
     Tensor poses = UzhSe3TxtFormat.of(uzh3).extract(0, 1200);
-    System.out.println(Dimensions.of(poses));
+    IO.println(Dimensions.of(poses));
     MathematicaFormat.Put.of(path.resolve("MH_04_difficult_poses.file"), poses);
-    System.out.println("differences");
+    IO.println("differences");
     TensorUnaryOperator lieDifferences = LieDifferences.of(LIE_GROUP);
     {
       Tensor delta = lieDifferences.apply(poses);
       MathematicaFormat.Put.of(path.resolve("MH_04_difficult_delta.file"), delta);
     }
-    System.out.println("smooth");
+    IO.println("smooth");
     {
       TensorUnaryOperator tensorUnaryOperator = //
           new CenterFilter(GeodesicCenter.of(LIE_GROUP, WindowFunctions.GAUSSIAN.get()), 4 * 3 * 2);
       Tensor smooth = tensorUnaryOperator.apply(poses);
-      System.out.println("store");
+      IO.println("store");
       MathematicaFormat.Put.of(path.resolve("MH_04_difficult_poses_smooth.file"), smooth);
-      System.out.println("differences");
+      IO.println("differences");
       Tensor delta = lieDifferences.apply(smooth);
-      System.out.println("store");
+      IO.println("store");
       MathematicaFormat.Put.of(path.resolve("MH_04_difficult_delta_smooth.file"), delta);
     }
   }

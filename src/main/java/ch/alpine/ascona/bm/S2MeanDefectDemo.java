@@ -22,6 +22,7 @@ import ch.alpine.bridge.ref.ann.FieldLabel;
 import ch.alpine.bridge.ref.ann.FieldSelectionArray;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.sophus.bm.MeanDefect;
+import ch.alpine.sophus.bm.OptionalBiinvariantMean;
 import ch.alpine.sophus.hs.HomogeneousSpace;
 import ch.alpine.sophus.hs.s.STangentSpace;
 import ch.alpine.tensor.DoubleScalar;
@@ -128,7 +129,7 @@ class S2MeanDefectDemo extends ControlPointsDemo {
     }
     show.render(graphics, geometricLayer.toRectangle(cbb).orElseThrow());
     // ---
-    Tensor mean = manifoldDisplay.homogeneousSpace().biinvariantMean().optional(tsf.sequence, tsf.weights).orElse(null);
+    Tensor mean = new OptionalBiinvariantMean(manifoldDisplay.homogeneousSpace().biinvariantMean()).attempt(tsf.sequence, tsf.weights).orElse(null);
     if (Objects.isNull(mean)) {
       graphics.setColor(Color.RED);
       graphics.drawString("no mean avaiable", 0, 25);

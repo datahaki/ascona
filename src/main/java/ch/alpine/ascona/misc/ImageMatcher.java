@@ -62,7 +62,7 @@ enum ImageMatcher {
 
   static void main() throws IOException, ClassNotFoundException, DataFormatException {
     Path folder = HomeDirectory.Ephemeral.mk_dirs("wa01");
-    System.out.println(folder.getFileName());
+    IO.println(folder.getFileName());
     String n1 = "a";
     String n2 = "b";
     Tensor src = Import.of(folder.resolve(n1 + ".jpg")).maps(N.DOUBLE);
@@ -92,9 +92,9 @@ enum ImageMatcher {
     // if (!file.isFile())
     {
       Tensor matrix = Outer.of(Vector2Norm::between, b_src, b_dst);
-      System.out.println(MIN.apply(timing.seconds()));
+      IO.println(MIN.apply(timing.seconds()));
       BipartiteMatching bipartiteMatching = BipartiteMatching.of(matrix);
-      System.out.println(MIN.apply(timing.seconds()));
+      IO.println(MIN.apply(timing.seconds()));
       Export.object(path, bipartiteMatching);
     }
     // else
@@ -109,7 +109,7 @@ enum ImageMatcher {
       Export.of(folder.resolve("result_" + n2 + ".jpg"), r_dst);
       Tensor r_src = build(Dimensions.of(src), b_src, inverse);
       Export.of(folder.resolve("result_" + n1 + ".jpg"), r_src);
-      System.out.println(MIN.apply(timing.seconds()));
+      IO.println(MIN.apply(timing.seconds()));
       Tensor m_dst = r_dst.add(dst).multiply(Rational.HALF);
       Export.of(folder.resolve("averag_" + n2 + ".jpg"), m_dst);
       Tensor m_src = r_src.add(src).multiply(Rational.HALF);
