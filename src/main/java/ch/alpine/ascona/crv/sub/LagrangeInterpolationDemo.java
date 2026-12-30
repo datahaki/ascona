@@ -91,7 +91,7 @@ class LagrangeInterpolationDemo extends ControlPointsDemo {
       if (manifoldDisplay.isXYeuclid())
         Curvature2DRender.of(euclidXY, false).render(geometricLayer, graphics);
       new PathRender(ColorStroke.CURVE, euclidXY, false).render(geometricLayer, graphics);
-      manifoldDisplay.showPoints(ColorPairs.MARKER, RealScalar.of(1.2), Tensors.byRef(interpolation.at(parameter))) //
+      manifoldDisplay.showPoints(ColorPairs.MARKER, RealScalar.of(1.2), Tensor.wrap(interpolation.at(parameter))) //
           .render(geometricLayer, graphics);
       if (levels < 5)
         manifoldDisplay.showPoints(ColorPairs.INTERMEDIATE, RealScalar.ONE, refined).render(geometricLayer, graphics);

@@ -133,7 +133,7 @@ final class D2AveragingDemo extends ControlPointsDemo {
     ManifoldDisplay manifoldDisplay = manifoldDisplay();
     Tensor sequence = getGeodesicControlPoints();
     Tensor values = getControlPointsSe2().get(Tensor.ALL, 2);
-    Showable showable = cache.apply(Tensors.byRef(sequence, values));
+    Showable showable = cache.apply(Tensor.wrap(sequence, values));
     if (Objects.nonNull(showable)) {
       Show show = new Show();
       show.add(showable);
