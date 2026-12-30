@@ -88,7 +88,7 @@ class ImageDeformDemo extends EuclideanPlaneDemo {
   }
 
   public static TensorUnaryOperator toImagePixel(int h) {
-    return p -> Tensors.of(RealScalar.of(h).subtract(p.Get(1)), p.Get(0));
+    return p -> Tensor.wrap(RealScalar.of(h).subtract(p.Get(1)), p.Get(0));
   }
 
   @Override

@@ -34,7 +34,6 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
-import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.alg.Flatten;
 import ch.alpine.tensor.alg.Rescale;
@@ -168,7 +167,7 @@ class AberthEhrlichDemo extends EuclideanPlaneDemo {
     Polynomial polynomial = zeros.stream() //
         .limit(length) //
         .map(Scalar.class::cast) //
-        .map(zero -> Tensors.of(zero.negate(), zero.one())) //
+        .map(zero -> Tensor.wrap(zero.negate(), zero.one())) //
         .map(Polynomial::of) //
         .reduce(Polynomial::times) //
         .orElseThrow();
@@ -180,7 +179,7 @@ class AberthEhrlichDemo extends EuclideanPlaneDemo {
     Polynomial polynomial = zeros.stream() //
         .limit(length) //
         .map(Scalar.class::cast) //
-        .map(zero -> Tensors.of(zero.negate(), zero.one())) //
+        .map(zero -> Tensor.wrap(zero.negate(), zero.one())) //
         .map(Polynomial::of) //
         .reduce(Polynomial::times) //
         .orElseThrow();

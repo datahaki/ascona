@@ -98,7 +98,7 @@ final class R2BarycentricCoordinateDemo extends AbstractScatteredSetWeightingDem
         show.add(ArrayPlot.of(averagedMovingDomain2D.arrayReshape_weights(), cbb_ext, colorDataGradient, false));
         for (int i = 0; i < n; ++i) {
           final int fi = i; // render polygon on top of basis function
-          TensorUnaryOperator tuo = p -> p.add(Tensors.of(clip.length().multiply(RealScalar.of(fi)), RealScalar.ZERO));
+          TensorUnaryOperator tuo = p -> p.add(Tensor.wrap(clip.length().multiply(RealScalar.of(fi)), RealScalar.ZERO));
           show.add(PolygonPlot.of(TensorMap.of(tuo, controlPoints))).setColor(Color.BLACK);
         }
         Dimension dimension = geometricComponent().getSize();

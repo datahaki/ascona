@@ -56,7 +56,7 @@ class CustomClothoidDemo extends ClothoidBaseDemo {
     String params = "s1=" + clothoidContext.s1().maps(DecimalForm._4) + " s2=" + clothoidContext.s2().maps(DecimalForm._4);
     // ---
     {
-      geometricLayer.pushMatrix(Se2Matrix.translation(Tensors.of(clothoidContext.s1(), clothoidContext.s2())));
+      geometricLayer.pushMatrix(Se2Matrix.translation(Tensor.wrap(clothoidContext.s1(), clothoidContext.s2())));
       graphics.setColor(Color.RED);
       graphics.fill(geometricLayer.toPath2D(CirclePoints.of(8).multiply(RealScalar.of(0.1))));
       geometricLayer.popMatrix();

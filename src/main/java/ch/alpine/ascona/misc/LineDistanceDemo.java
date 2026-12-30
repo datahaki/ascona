@@ -6,6 +6,7 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Stroke;
 import java.util.List;
+import java.util.Objects;
 
 import ch.alpine.ascony.dis.ManifoldDisplay;
 import ch.alpine.ascony.dis.ManifoldDisplays;
@@ -46,6 +47,7 @@ class LineDistanceDemo extends ControlPointsDemo {
     public Integer resolution = 50;
     @FieldLabel("color data gradient")
     public ColorDataGradients colorDataGradients = ColorDataGradients.PARULA;
+    public Boolean segment = false;
   }
 
   private final Param param;
@@ -74,7 +76,11 @@ class LineDistanceDemo extends ControlPointsDemo {
   }
 
   TensorDistance tensorNorm() {
-    LineDistance lineDistance = manifoldDisplay().lineDistance();
+    LineDistance lineDistance = param.segment //
+        ? manifoldDisplay().segmentDistance()
+        : manifoldDisplay().lineDistance();
+    if (Objects.isNull(lineDistance))
+      lineDistance = manifoldDisplay().lineDistance();
     Tensor cp = getGeodesicControlPoints();
     return 1 < cp.length() //
         ? lineDistance.distanceToLine(cp.get(0), cp.get(1))

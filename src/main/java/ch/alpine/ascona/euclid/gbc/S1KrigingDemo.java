@@ -105,9 +105,9 @@ class S1KrigingDemo extends ControlPointsDemo {
         xy.append(ArcTan2D.of(xy).add(Pi.HALF));
         geometricLayer.pushMatrix(Se2Matrix.of(xy));
         Scalar v = cvarian.Get(index);
-        graphics.draw(geometricLayer.toLine2D(Tensors.of(v.zero(), v), Tensors.of(v.zero(), v.negate())));
-        graphics.draw(geometricLayer.toLine2D(Tensors.of(IND, v), Tensors.of(IND.negate(), v)));
-        graphics.draw(geometricLayer.toLine2D(Tensors.of(IND, v.negate()), Tensors.of(IND.negate(), v.negate())));
+        graphics.draw(geometricLayer.toLine2D(Tensor.wrap(v.zero(), v), Tensor.wrap(v.zero(), v.negate())));
+        graphics.draw(geometricLayer.toLine2D(Tensor.wrap(IND, v), Tensor.wrap(IND.negate(), v)));
+        graphics.draw(geometricLayer.toLine2D(Tensor.wrap(IND, v.negate()), Tensor.wrap(IND.negate(), v.negate())));
         geometricLayer.popMatrix();
       }
       // ---

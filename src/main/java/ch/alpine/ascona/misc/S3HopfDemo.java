@@ -16,7 +16,6 @@ import ch.alpine.bridge.gfx.PvmBuilder;
 import ch.alpine.sophus.hs.s.S3Hopf;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
-import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Subdivide;
 import ch.alpine.tensor.api.TensorUnaryOperator;
 import ch.alpine.tensor.num.Pi;
@@ -45,7 +44,7 @@ class S3HopfDemo extends ControlPointsDemo {
     ManifoldDisplay manifoldDisplay = manifoldDisplay();
     {
       Tensor domain = Subdivide.increasing(Clips.absolute(Pi.VALUE), 30);
-      TensorUnaryOperator tuo = t -> Tensors.of(t.Get(1), t.Get(3));
+      TensorUnaryOperator tuo = t -> Tensor.wrap(t.Get(1), t.Get(3));
       for (Tensor xyz : getGeodesicControlPoints()) {
         S3Hopf s3Hopf = S3Hopf.northernHemisphereGauge(xyz);
         Tensor tensor = TensorMap.of(tuo, domain.maps(s3Hopf::lift));

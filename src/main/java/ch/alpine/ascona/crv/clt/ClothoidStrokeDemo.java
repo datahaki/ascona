@@ -65,8 +65,8 @@ class ClothoidStrokeDemo extends ClothoidBaseDemo {
         Tensor p = clothoid.apply(t);
         Scalar curvature = lagrangeQuadraticD.apply(t);
         Scalar radius = Exp.FUNCTION.apply(curvature.multiply(curvature).negate());
-        above.append(Se2Group.INSTANCE.combine(p, Tensors.of(radius.zero(), radius, RealScalar.ZERO)));
-        below.append(Se2Group.INSTANCE.combine(p, Tensors.of(radius.zero(), radius.negate(), RealScalar.ZERO)));
+        above.append(Se2Group.INSTANCE.combine(p, Tensor.wrap(radius.zero(), radius, RealScalar.ZERO)));
+        below.append(Se2Group.INSTANCE.combine(p, Tensor.wrap(radius.zero(), radius.negate(), RealScalar.ZERO)));
       }
       new PathRender(colorStroke, above, false).render(geometricLayer, graphics);
       new PathRender(colorStroke, below, false).render(geometricLayer, graphics);

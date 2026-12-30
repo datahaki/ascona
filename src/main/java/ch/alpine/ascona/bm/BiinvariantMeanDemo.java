@@ -120,7 +120,7 @@ class BiinvariantMeanDemo extends ControlPointsDemo {
         Scalar err = FrobeniusNorm.of(meanDefect.tangent());
         if (Tolerance.CHOP.isZero(err))
           break;
-        points.append(Tensors.of(RealScalar.of(iteration), Log10.FUNCTION.apply(err)));
+        points.append(Tensor.wrap(RealScalar.of(iteration), Log10.FUNCTION.apply(err)));
       }
       Show show = new Show();
       show.add(ListLinePlot.of(points));

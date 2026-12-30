@@ -65,7 +65,7 @@ class R1RadialBasisFunctionDemo extends ControlPointsDemo {
       Tensor support = control.get(Tensor.ALL, 0);
       Tensor funceva = control.get(Tensor.ALL, 1);
       // ---
-      Tensor sequence = support.maps(Tensors::of);
+      Tensor sequence = support.maps(Tensor::wrap);
       Tensor domain = StaticHelper.domain(getControlPointsSe2());
       Biinvariant biinvariant = param.biinvariants.ofSafe(new RnGroup(1));
       Sedarim sedarim = param.logWeightings.sedarim(biinvariant, InversePowerVariogram.of(2), sequence);

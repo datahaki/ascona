@@ -8,7 +8,6 @@ import ch.alpine.sophus.lie.so.So3Exponential;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Tensors;
 
 @ReflectionMarker
 final class RotParam {
@@ -23,6 +22,6 @@ final class RotParam {
   public Scalar t2 = RealScalar.of(0);
 
   public Tensor rotation() {
-    return So3Exponential.vectorExp(Tensors.of(t0, t1, t2));
+    return So3Exponential.vectorExp(Tensor.wrap(t0, t1, t2));
   }
 }

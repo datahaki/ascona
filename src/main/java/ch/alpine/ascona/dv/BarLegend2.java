@@ -18,7 +18,7 @@ import ch.alpine.bridge.lang.UnicodeString;
 import ch.alpine.extern.Integers;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Subdivide;
 import ch.alpine.tensor.api.ScalarTensorFunction;
 import ch.alpine.tensor.io.ImageFormat;
@@ -58,7 +58,7 @@ class BarLegend2 {
     BufferedImage bufferedImage = new BufferedImage(width + maxWidth, height, BufferedImage.TYPE_INT_ARGB);
     Graphics2D graphics = bufferedImage.createGraphics();
     graphics.drawImage( //
-        ImageFormat.of(Subdivide.decreasing(Clips.unit(), height - 1).maps(Tensors::of).maps(colorDataGradient)), //
+        ImageFormat.of(Subdivide.decreasing(Clips.unit(), height - 1).maps(Tensor::wrap).maps(colorDataGradient)), //
         0, //
         0, //
         width, //

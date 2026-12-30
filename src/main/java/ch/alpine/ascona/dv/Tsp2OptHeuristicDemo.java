@@ -109,7 +109,7 @@ class Tsp2OptHeuristicDemo extends ManifoldDisplayDemo {
       }
       if (improved)
         param2.active.trigger();
-      points.append(Tensors.of(RealScalar.of(points.length()), tsp2OptHeuristic.cost()));
+      points.append(Tensor.wrap(RealScalar.of(points.length()), tsp2OptHeuristic.cost()));
     }
     ManifoldDisplay manifoldDisplay = manifoldDisplay();
     TransitionSpace transitionSpace = manifoldDisplay.transitionSpace();

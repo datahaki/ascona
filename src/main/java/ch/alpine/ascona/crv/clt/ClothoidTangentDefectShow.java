@@ -34,7 +34,7 @@ record ClothoidTangentDefectShow(Scalar s1, Scalar s2, Clip clip) {
     List<StringItem> list = new LinkedList<>();
     for (Tensor _l : clothoidSolutions.lambdas()) {
       Scalar l = (Scalar) _l;
-      list.add(StringItem.of(Tensors.of(l, l.zero()), "" + l.maps(DecimalForm._4)));
+      list.add(StringItem.of(Tensor.wrap(l, l.zero()), "" + l.maps(DecimalForm._4)));
     }
     show.add(StringPlot.of(list));
     return show;
